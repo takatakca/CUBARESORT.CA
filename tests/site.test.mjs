@@ -446,3 +446,15 @@ test("unconfigured contact copy stays honest before and after JavaScript loads",
   assert.doesNotMatch(copy[lang].copySuccess,/envoy|send|envi/i,`${lang} copy success must not claim a send occurred`);
  }
 });
+
+
+test("editorial guide respects the self-hosted stylesheet policy and does not request third-party fonts",async()=>{
+ const [css,html]=await Promise.all([
+  readFile(resolve(root,"assets/guide.css"),"utf8"),
+  Promise.resolve(renderGuidePage("en"))
+ ]);
+ assert.ok(!css.includes("@import"),"guide stylesheet must not import third-party stylesheets");
+ assert.ok(!css.includes("fonts.googleapis.com"));
+ assert.ok(!css.includes("fonts.gstatic.com"));
+ assert.match(html,/style-src 'self'/,"guide document must keep its strict self-only style policy");
+});
