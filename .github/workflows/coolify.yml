@@ -80,3 +80,25 @@ jobs:
           done
           echo '::error::Coolify did not publish the tested exact-main release over HTTPS'
           exit 1
+      # This step does NOT change the required verifier's failure result.
+      # It checks each public hostname independently to distinguish a proxy
+      # response (e.g., HTTP 418) from a stale release on one specific host.
+      - name: Diagnose public HTTPS endpoints after a failed release (read-only)
+        if: failure()
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set +e
+          for url in \
+            "https://ci7ltew4v50e4fwq63tfvtg6.31.220.96.134.sslip.io/" \
+            "https://cubaresort.ca/" \
+            "https://www.cubaresort.ca/"; do
+            echo "::group::Public release diagnosis: $url"
+            npm run verify:live -- --url "$url" --sha "$EXPECTED_SHA"
+            code=$?
+            echo "Exact-release diagnostic exit code: $code"
+            echo "::endgroup::"
+          done
+          # The earlier required step stays failed; this is evidence only.
+          exit 0

@@ -446,3 +446,18 @@ test("unconfigured contact copy stays honest before and after JavaScript loads",
   assert.doesNotMatch(copy[lang].copySuccess,/envoy|send|envi/i,`${lang} copy success must not claim a send occurred`);
  }
 });
+
+test("failing Coolify release keeps its hard gate and diagnoses each public hostname",async()=>{
+ const workflow=await readFile(resolve(root,".github/workflows/coolify.yml"),"utf8");
+ assert.ok(workflow.includes("echo '::error::Coolify did not publish the tested exact-main release over HTTPS'"));
+ const diagnostic=workflow.split("- name: Diagnose public HTTPS endpoints after a failed release (read-only)")[1];
+ assert.ok(diagnostic,"failed releases need a separate read-only diagnostic step");
+ assert.ok(diagnostic.includes("if: failure()"),"diagnostics must run only after failure");
+ for(const url of [
+  "https://ci7ltew4v50e4fwq63tfvtg6.31.220.96.134.sslip.io/",
+  "https://cubaresort.ca/",
+  "https://www.cubaresort.ca/"
+ ])assert.ok(diagnostic.includes(url),"missing independent diagnostic for "+url);
+ assert.ok(diagnostic.includes('npm run verify:live -- --url "$url" --sha "$EXPECTED_SHA"'));
+ assert.ok(workflow.indexOf("exit 1")<workflow.indexOf("Diagnose public HTTPS endpoints"),"diagnostics must not replace the mandatory failure");
+});

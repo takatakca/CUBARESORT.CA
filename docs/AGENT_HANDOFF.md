@@ -1,3 +1,15 @@
+## 2026-12-05 — Independent public-host diagnostics for failed Contabo release (PR branch)
+
+- Audited actual current `main` `951093b7e69c76280f384d6aabbb27a0497594ed` and required agent instructions, docs, open PR and workflow records. The latest main Pages run [43635009894](https://github.com/takatakca/CUBARESORT.CA/actions/runs/43635009894) passed. Coolify main run [43635009821](https://github.com/takatakca/CUBARESORT.CA/actions/runs/43635009821) passed the **production container** but its HTTPS step failed after repeated `release.json: HTTP 418` responses at the generated Contabo hostname. This proves neither current-main deployment nor the specific status of apex/www.
+- Separate PR #15 corrected an independently verified guide CSP remote font import. Its Node22/production-container PR checks passed. It was moved from draft to ready for review; **not merged** while the main release remains unverified.
+- New branch `ops/coolify-live-diagnostics-20261205`: add a **failure-only, read-only** diagnostic step to `.github/workflows/coolify.yml`. After the existing required exact-SHA/full-manifest verifier fails, check generated host, apex and www independently using the existing `npm run verify:live` command and expected GitHub commit SHA. The earlier verification failure remains a hard failure. This cannot deploy anything, expose secrets, bypass TLS or change DNS/MX.
+- Added static CI regression to `tests/site.test.mjs` and this English handoff, `docs/TASK_QUEUE.md` and `docs/DEPLOYMENT.md`. The PR remains separate from production until the actual VPS2 controller/webhook and the existing `main` commit are reconciled.
+- Last completed task: read-only investigation of failed current-main release, plus marking fully validated PR #15 ready for review. Current task: validate the diagnostic branch via normal GitHub PR CI, then review merge readiness only after the current main is verifiably live.
+- Test commands required: `npm run validate`, `npm run build`, Docker production-container checks (CI on PR); live deployment checks run on `main` only and cannot be claimed from this PR's green build. PR branch SHA is the pushed branch HEAD, not a source-file constant.
+- Remaining access dependency: the existing CUBARESORT resource is on the separately documented VPS2 Coolify controller; this ChatGPT session has no authorized working control connection. Verify the controller/webhook destination and publish the unchanged `951093b7` before advancing main. Do **not** create a replacement app or change domain, DNS, mail, tokens or external services. Functional mail delivery remains untested; commercial supplier/TAKATAK tenant scopes and secure booking/lead APIs remain unapproved.
+- Next exact action: inspect PR branch CI; use newly added separate-host diagnostics after the next **genuine authorized** main deployment failure. Observe native Coolify deployment and verify exact full SHA plus every current first-party SHA-256 asset at generated/apex/www before reporting release success.
+
+
 ## Verified recovery and current release process — 2026-11-07
 
 Signed: Codex — ChatGPT Work.

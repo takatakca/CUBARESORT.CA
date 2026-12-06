@@ -1,3 +1,11 @@
+## 2026-12-05 — Release gate and diagnostics follow-up
+
+- **P0 BLOCKED — current main release verification.** Main `951093b7e69c76280f384d6aabbb27a0497594ed` passes the Docker container job and Pages fallback, but the generated Contabo host returned repeated HTTP 418 for `release.json` in run 43635009821. No current-main VPS2 deployment receipt is available here. Must verify the existing VPS2 controller and native GitHub App webhook without editing the DNS/mail or recreating the app. Do not merge/push another main release while this remains unresolved.
+- **P1 READY FOR REVIEW — PR #15** removes guide Google Fonts imported against the strict self-only CSP; both PR workflows passed. This is **not** a production deployment.
+- **P1 PR BRANCH — exact host diagnostics** adds read-only, failure-triggered inspection of generated host, apex and www. Existing mandatory release failure remains enforced. Validate the branch before merging and use it only to distinguish failure modes.
+- **P2 BLOCKED — commercial launch** supplier/agency operator agreements, TAKATAK V1 scope, booking/lead/payment authorization, image rights and real mail sending/receiving remain distinct prerequisites.
+
+
 # Active release and work queue — 2026-11-07
 
 Signed: Codex — ChatGPT Work. Baseline main `060b7882f25a3525e7f57a8ca750031e2be1c831` passed native VPS2 deployment and all-host full-manifest verification. The earlier Nov4 release gate is satisfied. [Evidence and subsequent exact-main receipts](https://github.com/takatakca/CUBARESORT.CA/issues/10).

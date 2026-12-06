@@ -1,3 +1,12 @@
+## 2026-12-05 — Current release discrepancy and safe diagnostics
+
+`main` is `951093b7e69c76280f384d6aabbb27a0497594ed`. Pages run 43635009894 passed, while production Docker validation passed but Contabo live job 43635009821 failed: the generated HTTPS hostname repeatedly returned HTTP 418 for `release.json`. Do **not** infer a current production SHA or attempt a new main release just to trigger a webhook. The earlier 2026-11-07 native VPS2 recovery proved only the older baseline; future automatic main pushes still need actual native deployment evidence.
+
+On review branch `ops/coolify-live-diagnostics-20261205`, a failure-only diagnostic step in the existing Coolify CI workflow tests generated host, apex and www independently with the **same expected full SHA and complete content digests**. The original verifier still fails the workflow; the diagnostic cannot waive, change or deploy the release. No credentials, DNS, MX, hostname routing or Coolify resource changes are performed.
+
+**Operator-dependent next action:** confirm access to the existing **VPS2** Coolify controller/application, inspect its deployment/webhook health and target, deploy the **unchanged current** main SHA through the authorized existing resource, then rerun the failed exact-live job only when the actual release is observed. Preserve the separate MochaHost mail routing and keep real send/receive acceptance separate.
+
+
 # Current deployment checkpoint — 2026-11-07
 
 Signed: Codex — ChatGPT Work. The Nov4 stale-release incident is resolved for baseline `060b7882f25a3525e7f57a8ca750031e2be1c831`: native VPS2 deployment `duwtogihfcb3l5yupbzqmgth` finished 07:45:17 UTC; full-manifest HTTPS and mail-safe DNS verification passed. Container/live run 42313629328 (attempt 2) and Pages run 42313629132 passed.
