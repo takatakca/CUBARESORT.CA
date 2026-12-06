@@ -6,3 +6,17 @@
 @media(prefers-reduced-motion:reduce){.premium-card:hover img{transform:none}}
 /* Author display rules must never reveal conditionally hidden actions. */
 .premium-link[hidden]{display:none!important}
+
+/* Sourced editorial multi-stop routes, never presented as bookable products. */
+.combined-itineraries{background:#f8f5ec}
+.route-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.route-card{border:1px solid #d9dfd3;background:#fffdfa;padding:28px;display:flex;flex-direction:column;gap:14px}
+.route-card h3{font-family:var(--serif);font-size:clamp(24px,2.5vw,34px);line-height:1.2;margin:8px 0 0}
+.route-card p{font-size:14px;line-height:1.65;margin:0}
+.route-card .route-stops{color:#164a48}
+.route-card .premium-small{font-size:12px}
+.route-card .marketplace-add{align-self:flex-start;margin-top:auto}
+.route-card .premium-link{font-size:12px}
+.route-notice{margin-top:24px}
+@media(max-width:900px){.route-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:630px){.route-grid{grid-template-columns:1fr}}
