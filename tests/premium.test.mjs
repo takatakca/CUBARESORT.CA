@@ -5,6 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createServer} from 'node:http';
 import {premiumCopy} from '../assets/premium-copy.js';
+import {itineraries} from '../assets/itineraries.js';
 import {premiumResorts,savingsRange,validEvidence} from '../assets/premium-data.js';
 import {marketplace,marketplaceCopy} from '../assets/marketplace-data.js';
 import {renderPremium,renderMarketplace,renderFood} from '../assets/premium-render.js';
