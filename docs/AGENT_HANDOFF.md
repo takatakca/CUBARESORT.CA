@@ -1,3 +1,11 @@
+## 2026-12-06 — Safe release mismatch observability (branch only)
+
+- Source: public main `4e55e5b783846add0e85e389787d6c9e799576da`, Pages [47666432802](https://github.com/takatakca/CUBARESORT.CA/actions/runs/47666432802) passed; production-container [47666432738](https://github.com/takatakca/CUBARESORT.CA/actions/runs/47666432738) passed, but its actual LIVE apex/www check **failed**: both domains still served a different `release.json.sha`. Technical generated host returned HTTP 418. Another read-only branch check [47668180630](https://github.com/takatakca/CUBARESORT.CA/actions/runs/47668180630) independently reconfirmed mismatch on both public hosts. Existing VPS2 deployment remains blocked in [issue #19](https://github.com/takatakca/CUBARESORT.CA/issues/19).
+- Observability patch for the strict `verify-live` CLI: preserve fail-closed SHA and full asset integrity behavior, but include the **public bounded remote SHA** in the mismatch error when it is exactly a valid 40-character Git SHA. Invalid/malicious values print `missing-or-invalid`, not untrusted text. This helps distinguish a delayed old production image from a proxy response without credentials or external messages.
+- Regression tests demand explicit expected/observed SHA and sanitize invalid contents. Work remains on independent branch; do not merge or create another main release until existing main is verified on apex/www with every digest.
+- Concurrent editorial work: [PR #18](https://github.com/takatakca/CUBARESORT.CA/pull/18) is ready for review, 9 source-linked trilingual itinerary pages and an updated manifest. Source CI and Docker checks passed. It is NOT deployed to apex/www.
+- Owner approval required for mail send/receive, commercial supplier contact, transactions, purchases, account/service actions or future activation. Existing nameservers, MX and Coolify resource untouched. No claim of 100% booking completion.
+
 ## 2026-12-06 — LIVE-only finalization: verified release baseline and source-backed combined routes (work branch)
 
 Signed: GPT-6 — OpenAI, 2026-12-06.

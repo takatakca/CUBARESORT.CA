@@ -17,7 +17,14 @@ export async function verifyLive({url,sha,fetchImpl=fetch}){
   return response;
  }
  const release=await (await read("release.json")).json();
- if(release.app!=="cubaresort" || release.sha!==sha)throw new Error("Public release does not match the expected commit");
+ if(release.app!=="cubaresort")throw new Error("Public release has unexpected application identity");
+ if(release.sha!==sha){
+  // The observed Git SHA is public release metadata, not a credential.
+  // Report its bounded value so operations can distinguish an old image from a 418 proxy response.
+  const observed=typeof release.sha==="string" && /^[0-9a-f]{40}$/i.test(release.sha)
+    ? release.sha : "missing-or-invalid";
+  throw new Error(`Public release does not match the expected commit (expected ${sha}, observed ${observed})`);
+ }
  // A matching SHA in release.json alone does not prove the application files
  // belong to the same release. Check an allowlisted, complete manifest.
  if(!release.assets || typeof release.assets!=="object" || Array.isArray(release.assets) ||
