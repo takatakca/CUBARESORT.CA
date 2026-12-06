@@ -13,7 +13,37 @@ import { formatTravelRequest, selectedHotelContext } from "../assets/request.js"
 
 import { createPreviewServer } from "../scripts/dev-server.mjs";
 import { GUIDE_PATHS, guideTopics, renderGuidePage } from "../scripts/guide-pages.mjs";
+import { itineraries, itineraryCopy } from "../assets/itineraries.js";
+import { renderPremium } from "../assets/premium-render.js";
 const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
+
+test("source-linked multi-stop routes are trilingual, selectable and checksum-protected",async()=>{
+ assert.equal(itineraries.length,3);
+ assert.equal(new Set(itineraries.map(x=>x.id)).size,itineraries.length);
+ assert.ok(VERIFIED_RELEASE_FILES.includes("assets/itineraries.js"));
+ for(const route of itineraries){
+  assert.equal(route.sources.length,2);
+  for(const source of route.sources)assert.match(source.url,/^https:\/\//);
+  for(const lang of ["fr","en","es"]){
+   assert.ok(route.title[lang].length>=9);
+   assert.ok(route.stops[lang].length>=9);
+   assert.ok(route.description[lang].length>=50);
+  }
+ }
+ for(const lang of ["fr","en","es"]){
+  const c=itineraryCopy[lang],html=renderPremium(lang);
+  for(const key of ["kicker","title","intro","stops","sources","add","added","notice"])assert.ok(c[key]?.length>3);
+  assert.ok(html.includes('id="itineraries"'));
+  assert.ok(html.includes(c.title));
+  assert.equal((html.match(/data-add-itinerary="/g)||[]).length,itineraries.length);
+  for(const route of itineraries)assert.ok(html.includes('data-add-itinerary="'+route.id+'"'));
+ }
+ const app=await readFile(resolve(root,"assets/premium.js"),"utf8");
+ assert.ok(app.includes("routes.clear()"),"notebook reset must clear all selected routes");
+ assert.ok(app.includes("...routesText,...services"),"notebook export must include selected routes");
+ assert.ok(app.includes("routeButton.dataset.addItinerary"),"route selection must have a click action");
+});
+
 test("Cuba guide generates three crawlable, useful and accurately localized editorial pages",()=>{
  assert.deepEqual(Object.keys(GUIDE_PATHS).sort(),["en","es","fr"]);
  assert.ok(guideTopics.length>=6);
@@ -74,7 +104,7 @@ test("travel guide is a no-PII, no-fake-price UI with tenable SEO evidence and a
   assert.ok(VERIFIED_RELEASE_FILES.includes(asset));
  }
  assert.equal(new Set(VERIFIED_RELEASE_FILES).size,VERIFIED_RELEASE_FILES.length);
- assert.equal(VERIFIED_RELEASE_FILES.length,33);
+ assert.equal(VERIFIED_RELEASE_FILES.length,34);
 });
 
 test("destination IDs, translated data and experience relations are sound",()=>{
