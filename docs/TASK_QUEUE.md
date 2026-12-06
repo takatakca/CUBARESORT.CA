@@ -1,3 +1,10 @@
+## 2026-12-05 — Canonical LIVE release gate repaired (review branch)
+
+- Latest existing main `03d4a28210df45594fdd9fe4245e65d19a2fd956` is independently verified via GitHub Actions: full SHA + every asset digest PASS on apex and www, mail-safe DNS PASS; generated sslip.io alone HTTP 418 (read-only PR job 47606958826).
+- The previous workflow failed by requiring the **diagnostic** hostname before the actual public production domains. PR #16 now requires DNS + full exact-SHA manifest on BOTH LIVE public domains when production-ready, keeps generated host as non-gating diagnostic, and still requires generated if production is not marked ready. No integrity gate is dropped.
+- P0: ensure PR Node22/container CI success, then consider reviewed main merge; after new main push, confirm actual successful public apex/www LIVE job, Pages and complete file digests. Verify native VPS2 webhook independently before claiming it is automatic. Do not make parallel main pushes.
+- Matt rule: LIVE only, no purchases, no external messages per item without affirmative approval.
+
 ## 2026-12-05 — Independent LIVE evidence added to PR #16
 
 - Branch-only read-only PR job probes actual current-main release bytes from generated Contabo, apex and www, with DNS/mail separation evidence; no deployment or message sends. CI job success is not live-release acceptance. Check per-host job summary before deciding the next fix.

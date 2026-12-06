@@ -1,3 +1,11 @@
+## 2026-12-05 — Canonical LIVE host verification (not the generated diagnostic URL)
+
+READ-ONLY CI [run 47606958826](https://github.com/takatakca/CUBARESORT.CA/actions/runs/47606958826) verified `03d4a28210df45594fdd9fe4245e65d19a2fd956` with the **entire** release asset SHA-256 manifest on BOTH `https://cubaresort.ca/` and `https://www.cubaresort.ca/`, with mail-safe public DNS PASS. Generated `sslip.io` returned HTTP 418 for release.json while public hosts passed. GitHub Pages exact-SHA fallback run 47606688128 attempt 2 passed.
+
+The selected production is **apex/www LIVE**, not the diagnostic hostname. The proposed PR #16 policy fix makes both production hosts and mail-safe DNS MANDATORY when `CUBARESORT_COOLIFY_PRODUCTION_READY=true`; the generated hostname is still checked and reported but its route-specific failure cannot override verified canonical production. Before production-ready, the configured diagnostic host remains mandatory. Do not remove any full SHA/digest checks or infer native webhook delivery solely from a public release SHA.
+
+No purchases, external contact, mail test, DNS/MX changes or new deployments are authorized beyond reviewed, non-destructive GitHub LIVE code releases. Current branch change has not yet been merged; after merge demand fresh main-push CI, complete manifest on apex/www, and Pages fallback. Confirm VPS2 native deployment mechanism separately.
+
 ## LIVE-only release policy and December 5 evidence
 
 Main `03d4a28210df45594fdd9fe4245e65d19a2fd956` is a reviewed CSP stylesheet-only release. Require the new main's native VPS2 Coolify receipt and exact public SHA/full-manifest proofs before declaring production updated. A separate signed December 5 Drive check recorded **951093b7** at apex/www/Pages with 33/33 hashes; the earlier 43635009821 failure was HTTP 418 only on the generated sslip host. The December 5 note does not certify the later CSP merge. Keep both receipts rather than treating either as nonexistent.
