@@ -447,6 +447,18 @@ test("unconfigured contact copy stays honest before and after JavaScript loads",
  }
 });
 
+
+test("editorial guide respects the self-hosted stylesheet policy and does not request third-party fonts",async()=>{
+ const [css,html]=await Promise.all([
+  readFile(resolve(root,"assets/guide.css"),"utf8"),
+  Promise.resolve(renderGuidePage("en"))
+ ]);
+ assert.ok(!css.includes("@import"),"guide stylesheet must not import third-party stylesheets");
+ assert.ok(!css.includes("fonts.googleapis.com"));
+ assert.ok(!css.includes("fonts.gstatic.com"));
+ assert.match(html,/style-src 'self'/,"guide document must keep its strict self-only style policy");
+});
+
 test("failing Coolify release keeps its hard gate and diagnoses each public hostname",async()=>{
  const workflow=await readFile(resolve(root,".github/workflows/coolify.yml"),"utf8");
  assert.ok(workflow.includes("echo '::error::Coolify did not publish the tested exact-main release over HTTPS'"));

@@ -1,3 +1,9 @@
+## LIVE-only release policy and December 5 evidence
+
+Main `03d4a28210df45594fdd9fe4245e65d19a2fd956` is a reviewed CSP stylesheet-only release. Require the new main's native VPS2 Coolify receipt and exact public SHA/full-manifest proofs before declaring production updated. A separate signed December 5 Drive check recorded **951093b7** at apex/www/Pages with 33/33 hashes; the earlier 43635009821 failure was HTTP 418 only on the generated sslip host. The December 5 note does not certify the later CSP merge. Keep both receipts rather than treating either as nonexistent.
+
+Matt must individually authorize any purchase or external communication/delivery. Do not send test mail, supplier inquiries or production transactions. Work only with the existing LIVE application and approved repository; no replacement Coolify instance, DNS changes or staging-to-production shortcut.
+
 ## 2026-12-05 — Current release discrepancy and safe diagnostics
 
 `main` is `951093b7e69c76280f384d6aabbb27a0497594ed`. Pages run 43635009894 passed, while production Docker validation passed but Contabo live job 43635009821 failed: the generated HTTPS hostname repeatedly returned HTTP 418 for `release.json`. Do **not** infer a current production SHA or attempt a new main release just to trigger a webhook. The earlier 2026-11-07 native VPS2 recovery proved only the older baseline; future automatic main pushes still need actual native deployment evidence.

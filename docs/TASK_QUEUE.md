@@ -1,3 +1,10 @@
+## 2026-12-05 — Matt's LIVE-only approval boundary and current merge
+
+- Main `03d4a28210df45594fdd9fe4245e65d19a2fd956`: PR #15 CSP font correction merged non-forced. PR #16 is kept independent, rebased with both commit histories intact. A signed December 5 Drive handoff reports 951093b7 live on apex/www/Pages with all 33 SHA-256 digests, despite the older November 14 generated-host HTTP 418 CI failure. Neither source alone proves the **new** main is live.
+- Strict operational rule: **no purchases, no outbound messages or external sends without Matt's approval for that specific item; LIVE only**. Do not activate commercial APIs, payments, email send/receive test, DNS moves or other repos.
+- **P0:** obtain completed current-main GitHub CI, native VPS2 Coolify deployment receipt, generated/apex/www complete-manifest SHA verification and public mail-safe DNS; if any fails, reconcile the existing VPS2 webhook/controller without duplicate app or speculative main pushes.
+- **P1:** review PR #16 independently after successful Node 22/build/production-container PR CI; it adds diagnostic evidence and never alters the failing required live gate.
+
 ## 2026-12-05 — Release gate and diagnostics follow-up
 
 - **P0 BLOCKED — current main release verification.** Main `951093b7e69c76280f384d6aabbb27a0497594ed` passes the Docker container job and Pages fallback, but the generated Contabo host returned repeated HTTP 418 for `release.json` in run 43635009821. No current-main VPS2 deployment receipt is available here. Must verify the existing VPS2 controller and native GitHub App webhook without editing the DNS/mail or recreating the app. Do not merge/push another main release while this remains unresolved.
