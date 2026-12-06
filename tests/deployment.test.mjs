@@ -28,7 +28,7 @@ test("live verification proves the exact release and preserves the project URL p
 });
 test("a green homepage cannot hide an older commit or broken stylesheet",async()=>{
  const options={url:"https://takatakca.github.io/CUBARESORT.CA/",sha};
- await assert.rejects(verifyLive({...options,fetchImpl:fetchSite({releaseSha:"b".repeat(40)})}),/expected commit/);
+ await assert.rejects(verifyLive({...options,fetchImpl:fetchSite({releaseSha:"b".repeat(40)})}),new RegExp("expected "+sha+", observed "+"b".repeat(40)));
  await assert.rejects(verifyLive({...options,fetchImpl:fetchSite({missingAsset:true})}),/styles.css: HTTP 404/);
 });
 test("a 200 response with stale first-party application bytes fails integrity verification",async()=>{
@@ -40,4 +40,9 @@ test("verification rejects insecure URLs and partial commit identifiers",async()
  await assert.rejects(verifyLive({url:"http://example.com/",sha}),/HTTPS/);
  await assert.rejects(verifyLive({url:"https://user:secret@example.com/",sha}),/HTTPS/);
  await assert.rejects(verifyLive({url:"https://example.com/",sha:"abc123"}),/full 40-character/);
+});
+
+test("invalid remote SHA never leaks untrusted response text into the error",async()=>{
+ const options={url:"https://takatakca.github.io/CUBARESORT.CA/",sha};
+ await assert.rejects(verifyLive({...options,fetchImpl:fetchSite({releaseSha:"secret-token-abc"})}),/observed missing-or-invalid/);
 });
