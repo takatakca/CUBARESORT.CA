@@ -1,3 +1,11 @@
+## 2026-12-06 — LIVE-only finalization checkpoint
+
+- **Verified existing LIVE baseline:** main `dcbed81a5de02c90d76ffe8f34473f06567afbd4`, main Coolify/container/live Actions run 47607177718 success, Pages run 47607177648 success. PR #16 merged. Apex/www mandatory release SHA-256 and mail-safe DNS gate remains intact. Distinguish CI public domain success from unproven native VPS2 webhook delivery.
+- **Current isolated code branch:** `feat/cuba-combined-itineraries-20261206` for 3 trilingual sourced multi-stop Cuba route collections and private notebook selection, modelled against Travelnet Cuba's city+beach combinations. Never call these confirmed booking inventory, quotes, times or transport seats; source links are editorial.
+- **Next code acceptance:** PR Node22 validation and production Docker image; review diff; merge one non-forced release only after passing CI and ensuring current `main` unchanged; verify public exact SHA+every manifest byte for apex, www and Pages; record actual PR/run/commit receipt.
+- **Owner/partner dependencies (not code completion):** issue #2's legal operator and travel permissions, approved supplier booking/inventory API and SIREV agent entitlements, dedicated TAKATAK V1 tenant, local restaurant/courier/licensed taxi/transport/boat/telecom partnerships, merchant payments/refunds, secure lead intake, finalized 0–5% guarantee terms, real-device accessibility/media rights, mail delivery acceptance, separately proven Coolify webhook. Until enabled, production remains a legitimate editorial guide, not a reservation engine.
+- **LIVE policy:** no staging-as-live claims; no external messages or purchases without Matt's per-item approval; no made-up inventory, prices, reviews or ratings. Preserve current deployments and mail DNS.
+
 ## 2026-12-05 — Canonical LIVE release gate repaired (review branch)
 
 - Latest existing main `03d4a28210df45594fdd9fe4245e65d19a2fd956` is independently verified via GitHub Actions: full SHA + every asset digest PASS on apex and www, mail-safe DNS PASS; generated sslip.io alone HTTP 418 (read-only PR job 47606958826).
