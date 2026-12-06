@@ -105,7 +105,7 @@ test("travel guide is a no-PII, no-fake-price UI with tenable SEO evidence and a
   assert.ok(VERIFIED_RELEASE_FILES.includes(asset));
  }
  assert.equal(new Set(VERIFIED_RELEASE_FILES).size,VERIFIED_RELEASE_FILES.length);
- assert.equal(VERIFIED_RELEASE_FILES.length,34);
+ assert.equal(VERIFIED_RELEASE_FILES.length,34+ITINERARY_PATHS.length);
 });
 
 test("destination IDs, translated data and experience relations are sound",()=>{
