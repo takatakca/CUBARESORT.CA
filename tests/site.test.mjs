@@ -473,3 +473,21 @@ test("failing Coolify release keeps its hard gate and diagnoses each public host
  assert.ok(diagnostic.includes('npm run verify:live -- --url "$url" --sha "$EXPECTED_SHA"'));
  assert.ok(workflow.indexOf("exit 1")<workflow.indexOf("Diagnose public HTTPS endpoints"),"diagnostics must not replace the mandatory failure");
 });
+
+test("PR-only LIVE diagnostics compare current main without creating a deployment or waiving the release gate",async()=>{
+ const workflow=await readFile(resolve(root,".github/workflows/coolify.yml"),"utf8");
+ const tail=workflow.split("name: Diagnose current LIVE hostnames (read-only PR job)")[1];
+ assert.ok(tail,"branch PR must offer read-only live evidence");
+ assert.ok(tail.includes("if: github.event_name == 'pull_request'"),"only PR builds run this diagnostic");
+ assert.ok(tail.includes("needs: container"),"diagnostic requires tested container first");
+ assert.ok(tail.includes("git ls-remote origin refs/heads/main"),"expected SHA must be current main");
+ assert.ok(tail.includes("npm run check:domain-dns"),"keep public mail-safe DNS evidence");
+ for(const host of [
+  "https://ci7ltew4v50e4fwq63tfvtg6.31.220.96.134.sslip.io/",
+  "https://cubaresort.ca/",
+  "https://www.cubaresort.ca/"
+ ])assert.ok(tail.includes(host),"missing LIVE hostname "+host);
+ assert.ok(tail.includes('npm run verify:live -- --url "$url" --sha "$EXPECTED_SHA"'));
+ assert.ok(tail.includes("Information only: the required main-push live job remains the sole gate."));
+ assert.ok(workflow.includes("echo '::error::Coolify did not publish the tested exact-main release over HTTPS'"));
+});

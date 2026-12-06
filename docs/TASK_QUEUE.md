@@ -1,3 +1,9 @@
+## 2026-12-05 — Independent LIVE evidence added to PR #16
+
+- Branch-only read-only PR job probes actual current-main release bytes from generated Contabo, apex and www, with DNS/mail separation evidence; no deployment or message sends. CI job success is not live-release acceptance. Check per-host job summary before deciding the next fix.
+- Main `03d4a28210df45594fdd9fe4245e65d19a2fd956`: Pages fallback is verified on attempt 2; Contabo main-push live gate must be checked separately. Do not merge #16 on assumption the PR's network checks repaired deployment.
+- No purchases or external outreach without Matt's explicit approval per item. LIVE only; commercial integrations and real mail test remain blocked.
+
 ## 2026-12-05 — Matt's LIVE-only approval boundary and current merge
 
 - Main `03d4a28210df45594fdd9fe4245e65d19a2fd956`: PR #15 CSP font correction merged non-forced. PR #16 is kept independent, rebased with both commit histories intact. A signed December 5 Drive handoff reports 951093b7 live on apex/www/Pages with all 33 SHA-256 digests, despite the older November 14 generated-host HTTP 418 CI failure. Neither source alone proves the **new** main is live.

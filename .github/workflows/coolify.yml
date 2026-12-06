@@ -102,3 +102,47 @@ jobs:
           done
           # The earlier required step stays failed; this is evidence only.
           exit 0
+
+  diagnose_live:
+    name: Diagnose current LIVE hostnames (read-only PR job)
+    if: github.event_name == 'pull_request'
+    needs: container
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Compare actual public LIVE files with current main, without deployment
+        shell: bash
+        run: |
+          set -euo pipefail
+          EXPECTED_SHA="$(git ls-remote origin refs/heads/main | cut -f1)"
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Cannot determine current main SHA"; exit 1; }
+          echo "### Read-only LIVE evidence (not a deployment)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Expected current main: $EXPECTED_SHA" >> "$GITHUB_STEP_SUMMARY"
+          if npm run check:domain-dns; then
+            echo "- Mail-safe public DNS preflight: PASS (delivery itself untested)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- Mail-safe public DNS preflight: UNVERIFIED" >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::Public DNS preflight did not pass; no DNS changes attempted"
+          fi
+          for entry in \
+            "Contabo-generated|https://ci7ltew4v50e4fwq63tfvtg6.31.220.96.134.sslip.io/" \
+            "Apex|https://cubaresort.ca/" \
+            "WWW|https://www.cubaresort.ca/"; do
+            label="${entry%%|*}"
+            url="${entry#*|}"
+            echo "::group::LIVE read-only exact release: $label"
+            if npm run verify:live -- --url "$url" --sha "$EXPECTED_SHA"; then
+              echo "- $label: PASS exact SHA and full first-party SHA-256 manifest" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "- $label: NOT VERIFIED at current main SHA" >> "$GITHUB_STEP_SUMMARY"
+              echo "::warning::$label public host does not pass current-main release integrity"
+            fi
+            echo "::endgroup::"
+          done
+          # Information only: the required main-push live job remains the sole gate.
