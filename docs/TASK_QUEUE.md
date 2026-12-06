@@ -1,3 +1,9 @@
+## 2026-12-06 — Next independent work after PR #17
+
+- **P0 LIVE blocked:** main `4e55e5b783846add0e85e389787d6c9e799576da` passed container and Pages but apex/www still served a different SHA (failed required live run 47666432738). Confirm/recover the existing VPS2 Coolify app's native GitHub push webhook and deploy the *unchanged* current main before any further main push. Do not change DNS/MX or create a duplicate app.
+- **P1 prepared for review:** nine original sourced FR/EN/ES itinerary detail pages, sharing/canonical metadata, crawlable sitemap, full-manifest hashing and links from the existing notebook route cards. Branch validation only; main release later after P0.
+- **Owner-dependent:** supplier/operator approvals, payment, partner/telecom/car/restaurant/transport inventory, tenant-scoped TAKATAK auth, mailbox send/receive and image rights. Matt must approve each purchase/external message; no fake products, no speculative commercial activation. This is NOT 100% bookable.
+
 ## 2026-12-06 — LIVE-only finalization checkpoint
 
 - **Verified existing LIVE baseline:** main `dcbed81a5de02c90d76ffe8f34473f06567afbd4`, main Coolify/container/live Actions run 47607177718 success, Pages run 47607177648 success. PR #16 merged. Apex/www mandatory release SHA-256 and mail-safe DNS gate remains intact. Distinguish CI public domain success from unproven native VPS2 webhook delivery.

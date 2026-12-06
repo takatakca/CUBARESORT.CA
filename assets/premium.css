@@ -20,3 +20,18 @@
 .route-notice{margin-top:24px}
 @media(max-width:900px){.route-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:630px){.route-grid{grid-template-columns:1fr}}
+
+/* Crawlable, first-party multilingual editorial itinerary pages. */
+.itinerary-page{max-width:980px;padding-block:56px 95px}
+.itinerary-page h1{font-family:var(--serif);font-size:clamp(36px,6vw,66px);line-height:1.12;margin:10px 0 26px}
+.itinerary-page h2{font-family:var(--serif);font-size:clamp(26px,3vw,38px);margin:48px 0 20px}
+.itinerary-lead{font-size:clamp(18px,2vw,22px);line-height:1.6;max-width:780px}
+.itinerary-disclaimer{padding:18px 22px;background:#f2efe5;border-inline-start:4px solid #a44f3f;line-height:1.7}
+.itinerary-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;list-style-position:inside;padding:0}
+.itinerary-steps li{padding:22px;border:1px solid #d9dfd3;background:#fffdfa;line-height:1.7}
+.itinerary-steps h3{display:inline;font-family:var(--serif);font-size:25px}
+.itinerary-steps p{margin:14px 0 0}
+.itinerary-plan li,.itinerary-sources li{margin-block:12px;line-height:1.7}
+.itinerary-page .premium-small{margin-top:24px}
+@media(max-width:650px){.itinerary-steps{grid-template-columns:1fr}.itinerary-page{padding-block:35px 70px}}
+@media print{.itinerary-page{padding:0}.itinerary-page .button{display:none}}
