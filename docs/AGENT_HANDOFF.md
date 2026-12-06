@@ -1,3 +1,10 @@
+## 2026-12-05 — Keep Cuba guide typography within the strict CSP
+
+- Re-read the current main SHA, agent instructions, current continuity docs, issue/PR state and latest Actions before making a change. Starting main: `951093b7e69c76280f384d6aabbb27a0497594ed`.
+- Found that the merged guide stylesheet imported Google Fonts from `fonts.googleapis.com`, while each generated guide page sets `style-src 'self'`. That remote import is blocked by the published Content Security Policy, so the intended fonts never load and the browser falls back to system fonts. It also creates an unnecessary third-party font request if the policy changes later.
+- On isolated branch `fix/guide-font-csp-20261205`, remove the remote import and retain the existing local CSS font fallbacks. Add regression coverage that the stylesheet has no remote @import/font host and generated pages retain the self-only style policy.
+- No main push, deployment, DNS/mail, supplier, booking, payment, identity or personal-data setting changed. PR CI is required before considering this small fix; production remains unverified for the November 14 main SHA until a new native deployment and full public manifest proof exist.
+
 ## Verified recovery and current release process — 2026-11-07
 
 Signed: Codex — ChatGPT Work.
