@@ -2,9 +2,10 @@ import {premiumCopy} from './premium-copy.js';
 import {premiumResorts,photos,savingsRange,validEvidence} from './premium-data.js';
 import {renderPremium,renderFood,renderMarketplace,esc,profileBody} from './premium-render.js';
 import {marketplace,marketplaceCopy} from './marketplace-data.js';
+import {itineraries,itineraryCopy} from './itineraries.js';
 import {hotels,regionLabel} from './hotels.js';
 let lang='fr',filter='all',query='',food='',amount='',evidence=null;
-const chosen=new Set(),items=new Set(),stays=new Set();
+const chosen=new Set(),items=new Set(),stays=new Set(),routes=new Set();
 const $=s=>document.querySelector(s);
 const t=()=>({...premiumCopy[lang],...marketplaceCopy[lang]});
 export function notebookText(){
@@ -15,12 +16,13 @@ export function notebookText(){
   const hotel=hotels.find(entry=>entry.id===id);
   return '□ '+hotel.name+' — '+regionLabel(hotel.region,lang);
  });
+ const routesText=Array.from(routes,id=>{const route=itineraries.find(entry=>entry.id===id);return route?'□ '+route.title[lang]+' — '+route.stops[lang]:'';}).filter(Boolean);
  const services=Array.from(chosen, key=>'□ '+labels[key+'Label']);
  const listings=Array.from(items, id=>{
   const listing=marketplace.find(entry=>entry.id===id);
   return '□ '+listing.name+' — '+listing.place;
  });
- return ['CUBARESORT.CA — '+labels.plannerTitle,'',...lodging,...services,...listings,
+ return ['CUBARESORT.CA — '+labels.plannerTitle,'',...lodging,...routesText,...services,...listings,
   food?'\n'+labels.foodLabel+':\n'+food:'','',labels.plannerText].join('\n');
 }
 function updateNotebook(){
@@ -30,6 +32,7 @@ function updateNotebook(){
   button.textContent=selected?t().added:t().add;
   button.setAttribute('aria-pressed',String(selected));
  }
+ for(const b of document.querySelectorAll('[data-add-itinerary]')){const active=routes.has(b.dataset.addItinerary);b.textContent=active?itineraryCopy[lang].added:itineraryCopy[lang].add;b.setAttribute('aria-pressed',String(active));}
  for(const b of document.querySelectorAll('[data-add-service]')){const yes=items.has(b.dataset.addService);b.textContent=yes?t().added:t().add;b.setAttribute('aria-pressed',String(yes));}
 }
 function marketFilter(){
@@ -81,9 +84,10 @@ export function initializePremium(){
    updateNotebook();
    return;
   }
+  const routeButton=e.target.closest('[data-add-itinerary]');if(routeButton){const id=routeButton.dataset.addItinerary;if(!itineraries.some(route=>route.id===id))return;if(routes.has(id))routes.delete(id);else routes.add(id);updateNotebook();return;}
   const add=e.target.closest('[data-add-service]');if(add){const id=add.dataset.addService;if(items.has(id))items.delete(id);else items.add(id);updateNotebook();return;}
   if(e.target.closest('#clear-evidence')){evidence=null;$('#comparison-file').value='';$('#evidence-status').textContent='';$('#clear-evidence').hidden=true;}
-  if(e.target.closest('#notebook-reset')){chosen.clear();items.clear();stays.clear();food='';$('#market-list').value='';for(const x of document.querySelectorAll('#notebook-form input'))x.checked=false;updateNotebook();}
+  if(e.target.closest('#notebook-reset')){chosen.clear();items.clear();stays.clear();routes.clear();food='';$('#market-list').value='';for(const x of document.querySelectorAll('#notebook-form input'))x.checked=false;updateNotebook();}
  });
  document.addEventListener('input',e=>{if(e.target.id==='market-search'){query=e.target.value;marketFilter();}if(e.target.id==='comparison-amount')amount=e.target.value;if(e.target.id==='market-list')food=e.target.value;});
  document.addEventListener('change',e=>{
@@ -93,7 +97,7 @@ export function initializePremium(){
  document.addEventListener('submit',async e=>{
   if(e.target.id==='price-match-form'){e.preventDefault();const range=savingsRange($('#comparison-amount').value);const fmt=n=>new Intl.NumberFormat(lang,{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);$('#comparison-output').textContent=range?t().estimate.replace('{saving}',fmt(range.maximum)).replace('{total}',fmt(range.minimum)):t().invalid;}
   if(e.target.id==='market-form'){e.preventDefault();food=$('#market-list').value.trim();if(food){chosen.add('food');const checkbox=$('#notebook-form input[value="food"]');checkbox.checked=true;updateNotebook();$('#market-status').textContent=t().foodAdded;}}
-  if(e.target.id==='notebook-form'){e.preventDefault();if(!chosen.size&&!items.size&&!stays.size&&!food){$('#notebook-status').textContent=t().noSelection;return;}try{await navigator.clipboard.writeText(notebookText());$('#notebook-status').textContent=t().copied;}catch{$('#notebook-status').textContent=t().copyFail;$('#notebook-preview').focus();}}
+  if(e.target.id==='notebook-form'){e.preventDefault();if(!chosen.size&&!items.size&&!stays.size&&!routes.size&&!food){$('#notebook-status').textContent=t().noSelection;return;}try{await navigator.clipboard.writeText(notebookText());$('#notebook-status').textContent=t().copied;}catch{$('#notebook-status').textContent=t().copyFail;$('#notebook-preview').focus();}}
  });
  dialog().addEventListener('close',()=>{const url=new URL(location.href);url.searchParams.delete('hotel');history.replaceState(null,'',url.pathname+url.search+url.hash);});
  dialog().addEventListener('keydown',e=>{if(e.key!=='Tab')return;const list=Array.from(dialog().querySelectorAll('button,a[href]')).filter(el=>el.getClientRects().length);if(e.shiftKey&&document.activeElement===list[0]){e.preventDefault();list.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===list.at(-1)){e.preventDefault();list[0].focus();}});
