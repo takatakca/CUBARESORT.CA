@@ -1,3 +1,9 @@
+## 2026-12-05 — Required LIVE hosts versus optional diagnostic hostname
+
+- Decision grounded in the READ-ONLY PR #16 [run 47606958826](https://github.com/takatakca/CUBARESORT.CA/actions/runs/47606958826): both canonical public LIVE hosts served the exact new main `03d4a28210df45594fdd9fe4245e65d19a2fd956`, all manifest digests and DNS/mail separation, while the generated sslip.io host returned HTTP 418. The previous workflow mistakenly failed before testing either real public domain.
+- Production acceptance with CUBARESORT_COOLIFY_PRODUCTION_READY=true must require complete exact-SHA/digest validation on **both** apex and www plus public mail-safe DNS. The generated technical route is read-only/non-gating diagnostic. Before custom-domain activation, the configured host remains required; release acceptance never relies on metadata alone.
+- This does **not** certify native GitHub App webhook delivery to the existing VPS2 Coolify controller. Prove the deployment receipt separately. No third-party outbound communications, transactions, purchases or personal-data collection without Matt's per-item approval; LIVE only.
+
 ## Release decision — 2026-11-07
 
 Signed: Codex — ChatGPT Work. Preserve the current static premium FR/EN/ES application and all source history. Integrate documentation PR #9/#12 after reconciling their dated claims with the verified Nov7 recovery; the owner authorized sequential reviewed merges and existing deployments. Keep full current-manifest verification (not a fixed historical nine-file count), independent mail and the existing VPS2 application. Future automatic webhook delivery needs its own evidence.

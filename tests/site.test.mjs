@@ -458,3 +458,57 @@ test("editorial guide respects the self-hosted stylesheet policy and does not re
  assert.ok(!css.includes("fonts.gstatic.com"));
  assert.match(html,/style-src 'self'/,"guide document must keep its strict self-only style policy");
 });
+
+test("failing Coolify release keeps its hard gate and diagnoses each public hostname",async()=>{
+ const workflow=await readFile(resolve(root,".github/workflows/coolify.yml"),"utf8");
+ assert.ok(workflow.includes("echo '::error::Coolify did not publish the tested exact-main release over HTTPS'"));
+ const diagnostic=workflow.split("- name: Diagnose public HTTPS endpoints after a failed release (read-only)")[1];
+ assert.ok(diagnostic,"failed releases need a separate read-only diagnostic step");
+ assert.ok(diagnostic.includes("if: failure()"),"diagnostics must run only after failure");
+ for(const url of [
+  "https://ci7ltew4v50e4fwq63tfvtg6.31.220.96.134.sslip.io/",
+  "https://cubaresort.ca/",
+  "https://www.cubaresort.ca/"
+ ])assert.ok(diagnostic.includes(url),"missing independent diagnostic for "+url);
+ assert.ok(diagnostic.includes('npm run verify:live -- --url "$url" --sha "$EXPECTED_SHA"'));
+ assert.ok(workflow.indexOf("exit 1")<workflow.indexOf("Diagnose public HTTPS endpoints"),"diagnostics must not replace the mandatory failure");
+});
+
+test("PR-only LIVE diagnostics compare current main without creating a deployment or waiving the release gate",async()=>{
+ const workflow=await readFile(resolve(root,".github/workflows/coolify.yml"),"utf8");
+ const tail=workflow.split("name: Diagnose current LIVE hostnames (read-only PR job)")[1];
+ assert.ok(tail,"branch PR must offer read-only live evidence");
+ assert.ok(tail.includes("if: github.event_name == 'pull_request'"),"only PR builds run this diagnostic");
+ assert.ok(tail.includes("needs: container"),"diagnostic requires tested container first");
+ assert.ok(tail.includes("git ls-remote origin refs/heads/main"),"expected SHA must be current main");
+ assert.ok(tail.includes("npm run check:domain-dns"),"keep public mail-safe DNS evidence");
+ for(const host of [
+  "https://ci7ltew4v50e4fwq63tfvtg6.31.220.96.134.sslip.io/",
+  "https://cubaresort.ca/",
+  "https://www.cubaresort.ca/"
+ ])assert.ok(tail.includes(host),"missing LIVE hostname "+host);
+ assert.ok(tail.includes('npm run verify:live -- --url "$url" --sha "$EXPECTED_SHA"'));
+ assert.ok(tail.includes("Information only: the required main-push live job remains the sole gate."));
+ assert.ok(workflow.includes("echo '::error::Coolify did not publish the tested exact-main release over HTTPS'"));
+});
+
+test("selected LIVE domain release gate requires apex, www and DNS even if generated host returns 418",async()=>{
+ const yaml=await readFile(resolve(root,".github/workflows/coolify.yml"),"utf8");
+ const fn=yaml.split("verify_release() {")[1]?.split("\n          }")[0];
+ assert.ok(fn,"missing production release verifier");
+ const required=fn.split('if [ "$PRODUCTION_READY" = true ]; then')[1]?.split("\n            else")[0];
+ assert.ok(required,"production-ready gate missing");
+ for(const part of [
+  "npm run check:domain-dns || return",
+  'npm run verify:live -- --url https://cubaresort.ca/ --sha "$EXPECTED_SHA" || return',
+  'npm run verify:live -- --url https://www.cubaresort.ca/ --sha "$EXPECTED_SHA" || return'
+ ])assert.ok(required.includes(part),"mandatory LIVE check missing: "+part);
+ assert.ok(!required.includes('npm run verify:live -- --url "$LIVE_URL"'),"generated host must not precede canonical LIVE release");
+ const fallback=fn.split("\n            else")[1];
+ assert.ok(fallback.includes('npm run verify:live -- --url "$LIVE_URL" --sha "$EXPECTED_SHA" || return'),"uncutover environment must retain mandatory configured-host verification");
+ const success=yaml.split("if verify_release; then")[1]?.split("\n              exit 0")[0];
+ assert.ok(success.includes('if npm run verify:live -- --url "$LIVE_URL" --sha "$EXPECTED_SHA"; then'),"generated host must remain a non-gating diagnostic");
+ assert.ok(success.includes("Generated diagnostic host: UNVERIFIED (non-gating)"));
+ assert.ok(yaml.includes("test \"$(git ls-remote origin refs/heads/main | cut -f1)\" = \"$EXPECTED_SHA\""),"must reject stale-main runs");
+ assert.ok(yaml.includes("echo '::error::Coolify did not publish the tested exact-main release over HTTPS'"),"fail closed if LIVE domain validation fails");
+});
