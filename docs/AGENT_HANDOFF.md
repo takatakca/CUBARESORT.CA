@@ -1,3 +1,40 @@
+## 2026-12-10 — Rotation audit and LIVE status
+
+Repository selected after an installed-account inventory and direct repository/file access checks. This checkpoint is based on the current `main` source SHA `4e55e5b783846add0e85e389787d6c9e799576da`, the latest independent owner-recorded public audit in issue #19 (2026-12-09 09:39 EST), current Actions/PR records, and a read-only competitor review.
+
+### Public production evidence (latest verifiable audit: 2026-12-09)
+
+- `https://cubaresort.ca/release.json`, `https://www.cubaresort.ca/release.json`, and the GitHub Pages fallback returned HTTP 200 and reported main SHA `4e55e5b783846add0e85e389787d6c9e799576da`.
+- The release manifest matched across apex, www and Pages: 34/34 entries.
+- Five sampled first-party files matched their manifest SHA-256 values on apex and www: `index.html`, `assets/app.js`, `assets/catalog.js`, `assets/hotels.js`, `assets/config.js` (5/5).
+- `/healthz` returned HTTP 200 `ok` on apex and www.
+- The current session could not independently fetch the raw release/health endpoints on 2026-12-10 because the web retrieval tool reported those URLs inaccessible. That tool limitation is not evidence of a site outage; do not upgrade the 2026-12-09 evidence into a fresh 2026-12-10 probe.
+
+### CI and pull requests
+
+- Main push commit `4e55e5b783846add0e85e389787d6c9e799576da`: Pages run [47666432802](https://github.com/takatakca/CUBARESORT.CA/actions/runs/47666432802) succeeded.
+- Coolify run [47666432738](https://github.com/takatakca/CUBARESORT.CA/actions/runs/47666432738): production container build/health/integrity passed; the exact-live job failed on 2026-12-06 while both public domains still served the older `dcbed81` release. The later 2026-12-09 owner-recorded public check reports that mismatch subsequently reconciled.
+- PR #18 (crawlable trilingual itinerary pages) remains open/unmerged. Recorded Node 22 and production-container CI runs [47668515996](https://github.com/takatakca/CUBARESORT.CA/actions/runs/47668515996) and [47668516008](https://github.com/takatakca/CUBARESORT.CA/actions/runs/47668516008) succeeded; the owner handoff records 64/64 tests.
+- PR #20 (safe observed-SHA diagnostic) remains open/unmerged. Do not merge either PR until issue #19's main-release/deployment gate is cleared and the PR diffs are reviewed against current main.
+
+### P0 deployment-control blocker
+
+Issue [#19](https://github.com/takatakca/CUBARESORT.CA/issues/19) remains open because the native deployment receipt from the existing VPS2 Coolify application and proof of normal GitHub App webhook delivery are not recorded. The public site is reported LIVE/current as of the 2026-12-09 audit, but automated deployment continuity is not yet certified.
+
+Next owner-dependent step: inspect the existing VPS2 controller and existing application/webhook, obtain its native deployment receipt, and prove the normal main-push delivery path. Do not create a duplicate application, push/merge a new main commit merely to trigger a deployment, modify DNS/MX, or expose credentials. Keep issue #19 open until its stated evidence exists.
+
+### Competitor and product boundary
+
+[Travelnet Cuba](https://www.travelnetcuba.com/en/) currently markets bookable hotels, tours, excursions, car rental and multi-stop city/beach combinations, and its page advertises more than 300 Cuban hotels. CUBARESORT's current scope is a trilingual editorial discovery portal, directory, guides and local trip notebook. It does not provide live room inventory, supplier rates, confirmed bookings or online payments. Preserve that distinction; do not fabricate commercial capability or copy competitor content.
+
+Separate human/owner acceptance remains: real mail delivery test, real-device/mobile and screen-reader checks, and image-rights confirmation. Commercial bookings/payments/leads require separately approved operator, supplier, legal, privacy and tenant prerequisites.
+
+### Session safety and documentation gate
+
+This audit changes documentation only on an isolated branch. No application code, production configuration, DNS/MX, secrets, purchases, external messages, bookings or payments are changed. Do not merge this documentation branch to main or claim a new deployment from it until issue #19's release-control evidence is resolved.
+
+---
+
 ## 2026-12-06 — LIVE-only finalization: verified release baseline and source-backed combined routes (work branch)
 
 Signed: GPT-6 — OpenAI, 2026-12-06.
