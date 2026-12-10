@@ -1,3 +1,15 @@
+## 2026-12-10 — Latest public release evidence and remaining controller proof
+
+Latest owner-recorded independent read-only audit (issue #19; 2026-12-09 09:39 EST) reports current main `4e55e5b783846add0e85e389787d6c9e799576da` at apex, www and Pages; 34/34 manifest entries matched; sampled first-party files matched 5/5; `/healthz` returned HTTP 200 `ok` on both canonical domains.
+
+Main's 2026-12-06 Coolify run [47666432738](https://github.com/takatakca/CUBARESORT.CA/actions/runs/47666432738) passed the production container job but failed the exact-live job while apex/www served older `dcbed81`. The owner-recorded 2026-12-09 audit reports that public mismatch later reconciled. Pages run [47666432802](https://github.com/takatakca/CUBARESORT.CA/actions/runs/47666432802) succeeded.
+
+**Not certified:** native VPS2 Coolify deployment receipt and routine GitHub App webhook delivery. Issue #19 remains open until both are evidenced. A web-tool fetch of the raw release/health endpoints on 2026-12-10 was refused; do not interpret that as an outage or as refreshed verification.
+
+Keep the existing application/resource, webhook, DNS and independent mail records unchanged. Do not push/merge main just to provoke deployment. Require owner-authorized access to the existing VPS2 controller and record its native deployment ID/commit before closing the incident.
+
+---
+
 ## 2026-12-05 — Canonical LIVE host verification (not the generated diagnostic URL)
 
 READ-ONLY CI [run 47606958826](https://github.com/takatakca/CUBARESORT.CA/actions/runs/47606958826) verified `03d4a28210df45594fdd9fe4245e65d19a2fd956` with the **entire** release asset SHA-256 manifest on BOTH `https://cubaresort.ca/` and `https://www.cubaresort.ca/`, with mail-safe public DNS PASS. Generated `sslip.io` returned HTTP 418 for release.json while public hosts passed. GitHub Pages exact-SHA fallback run 47606688128 attempt 2 passed.
