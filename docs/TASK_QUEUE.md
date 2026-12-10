@@ -1,3 +1,15 @@
+## 2026-12-10 — Current LIVE queue
+
+1. **P0 — Close deployment-control evidence, not the public-site release.** Public main `4e55e5b783846add0e85e389787d6c9e799576da` was independently reported LIVE/current on 2026-12-09 (apex/www/Pages same SHA; 34/34 manifest matches; five sampled SHA-256 files and both health checks passed). Issue #19 remains open for the native VPS2 Coolify deployment receipt and proof of normal GitHub App webhook delivery. Owner-authorized access to the existing controller is required. No duplicate app, DNS/MX edit, secret handling or speculative main push.
+2. **Hold PRs #18 and #20.** Both remain open and unmerged pending issue #19's release-control evidence and normal review. PR #18 has recorded passing Node22/container checks; PR #20 adds safe observed-SHA diagnostics without changing the release integrity gate.
+3. **P1 — Human acceptance.** Real mobile/device and screen-reader checks, image/license review and source reconfirmation remain open.
+4. **Separate — Mail.** End-to-end mail send/receive has not been tested. No test email without per-item approval.
+5. **Separate commercial scope.** The current site is editorial only. Operator/supplier/legal/tenant/privacy/payment approvals are required before booking, payment or lead collection.
+
+The latest direct endpoint retrieval attempted in this session (2026-12-10) was refused by the web tool; this is not evidence of an outage. The last usable read-only exact-live evidence is the 2026-12-09 owner audit in issue #19.
+
+---
+
 ## 2026-12-06 — LIVE-only finalization checkpoint
 
 - **Verified existing LIVE baseline:** main `dcbed81a5de02c90d76ffe8f34473f06567afbd4`, main Coolify/container/live Actions run 47607177718 success, Pages run 47607177648 success. PR #16 merged. Apex/www mandatory release SHA-256 and mail-safe DNS gate remains intact. Distinguish CI public domain success from unproven native VPS2 webhook delivery.
