@@ -1,3 +1,15 @@
+## 2026-12-10 — Rotation LIVE checkpoint
+
+The public editorial site is reported current on main `4e55e5b783846add0e85e389787d6c9e799576da` by the independent read-only audit recorded in issue #19 on 2026-12-09 09:39 EST: apex, www and Pages all returned the same release SHA; the 34-entry manifest matched across hosts; five first-party file digests and `/healthz` passed on apex/www. A fresh raw endpoint read on 2026-12-10 was unavailable through this session's web tool and is not represented as a new probe.
+
+Main Pages run 47666432802 passed. Main Coolify run 47666432738 passed the production-container job but its exact-live job failed on 2026-12-06 during the then-stale deployment; the subsequent 2026-12-09 owner-recorded check reports public reconciliation. Open PRs #18 and #20 remain unmerged. Issue #19 remains open for the native VPS2 Coolify deployment receipt and normal GitHub App webhook proof. No source push/merge or production change is permitted solely to force deployment while that evidence is missing.
+
+This project remains a trilingual editorial travel portal, not a live booking/payment system. Mail delivery, real-device accessibility/screen-reader checks and image-rights review are distinct remaining acceptances.
+
+[Full dated audit and safe next action](AGENT_HANDOFF.md).
+
+---
+
 # Current status — 2026-11-07
 
 Signed: Codex — ChatGPT Work. Production baseline `060b7882f25a3525e7f57a8ca750031e2be1c831` is verified on generated host, apex and www with the complete manifest; Pages and native-container checks passed. The premium FR/EN/ES guide and local lodging notebook are live. This does not activate real reservations, supplier APIs, payments or dispatch.
