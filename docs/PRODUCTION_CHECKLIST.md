@@ -1,3 +1,21 @@
+## 2026-12-10 — Latest LIVE acceptance snapshot
+
+- [x] Public apex and www reported serving current main `4e55e5b783846add0e85e389787d6c9e799576da` by the independent read-only audit recorded in issue #19 on 2026-12-09 09:39 EST.
+- [x] GitHub Pages fallback reported serving the same full SHA.
+- [x] Full current release manifest matched across apex, www and Pages (34/34 entries).
+- [x] Five sampled first-party file bytes matched SHA-256 manifest entries on apex and www (5/5).
+- [x] `/healthz` returned HTTP 200 `ok` on apex and www.
+- [ ] Native deployment receipt from the existing VPS2 Coolify application.
+- [ ] Evidence that the ordinary GitHub App main-push webhook reaches/deploys the existing VPS2 resource without manual intervention.
+- [ ] Real-device/mobile and screen-reader acceptance.
+- [ ] Image-rights confirmation.
+- [ ] Functional mail send/receive test (not attempted).
+- [ ] Separate operator/supplier/legal/privacy/tenant acceptance before any commercial booking, payment or personal-data flow.
+
+The 2026-12-10 session could not fetch raw release/health endpoints through its web tool; that tool limitation does not negate the 2026-12-09 audit and is not a new live probe. Main Coolify run 47666432738 had a live-gate failure during the earlier stale-SHA window even though its production-container job passed; Pages run 47666432802 passed. Preserve issue #19 as open until native deployment/webhook evidence is recorded. No new main push or production configuration change is authorized to force this proof.
+
+---
+
 # Current release acceptance — 2026-11-07
 
 Signed: Codex — ChatGPT Work. Evidence: [handoff](AGENT_HANDOFF.md) and [issue #10](https://github.com/takatakca/CUBARESORT.CA/issues/10).
