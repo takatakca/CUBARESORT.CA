@@ -1,3 +1,29 @@
+## 2026-12-11 — Resumed rotation: current repo/PR/Drive audit
+
+Signed: ChatGPT — GPT-6.
+
+### Source and branch state
+- Reconfirmed `main` by directly fetching the branch: `4e55e5b783846add0e85e389787d6c9e799576da`, commit dated 2026-12-06 15:21:35 UTC. No main update or production push was made in this session.
+- Read-only GitHub branch metadata reports `main.protected=false`, with required-status-check enforcement `off`. No protection setting was changed. Review and enforcement remain an owner/admin decision; coordinate any future rule with the existing deployment App.
+- PR #21 remains an open **draft**. Its current head before this documentation refresh was `16bb26b1591b0ffedda617867370967a6b7fd087`, five documentation-only commits ahead of main, zero behind, and comparison showed exactly the five documentation files listed below.
+- GitHub returned a Vercel status `success` / `Deployment has completed` for PR #21 at 2026-12-10 22:50:20 UTC. This is the branch preview `https://cubaresort-ca-git-docs-rotation-362029-takatakcas-projects.vercel.app`, **not** the production domains and not evidence of a Coolify deployment. The bot reported the preview as Ready. No PR Actions/check-run result was established from that status; do not call it test-suite success.
+- PR #18 and PR #20 remain open and unmerged. No merge was performed.
+
+### Production status and P0
+- Last usable public exact-LIVE evidence remains the owner-recorded read-only audit in issue #19, 2026-12-09 09:39 EST: apex, www and Pages all reported SHA `4e55e5b783846add0e85e389787d6c9e799576da`; manifest 34/34 matched; sampled file SHA-256 checks 5/5 matched; `/healthz` was HTTP 200 `ok` on apex and www.
+- A direct read of apex/www `release.json` and `/healthz` was attempted again on 2026-12-11 through the available web retrieval path; all four URLs were reported inaccessible to that tool. This is a tool-access limitation, not proof of a production outage, and not fresh LIVE verification.
+- Issue [#19](https://github.com/takatakca/CUBARESORT.CA/issues/19) remains open. No native receipt for the existing VPS2 Coolify application and no proof of normal GitHub App webhook delivery are recorded. Do not create a new app, alter DNS/MX, use secrets, or push main only to trigger deployment. Required next action is an owner-authorized session on the existing VPS2 controller, capture its native deployment receipt, then prove the next ordinary main-push webhook reaches that same resource and verify all current manifest entries plus health on apex/www.
+- The main branch itself is still unprotected in the current read-only metadata. Treat this as a separate owner/admin governance gap; do not silently turn on branch rules because deployment compatibility must be checked first.
+
+### Google Drive and communications
+- Google Drive was searched in available integrations. Its connector is reported `DISABLED_BY_ADMIN` with installation unavailable. The connected-browser reader also refused because the originating browser context is unavailable. Therefore no Google Drive document could be read or updated here; the existing Drive handoff remains untouched. The ChatGPT file library is not Google Drive and was not substituted.
+- No email was sent or edited; no draft was created. No external messages, supplier contacts, purchases, payments or reservations were made.
+
+### Documentation refresh
+This dated refresh updates only `docs/AGENT_HANDOFF.md`, `docs/PROJECT_STATUS.md`, `docs/TASK_QUEUE.md`, `docs/DEPLOYMENT.md`, and `docs/PRODUCTION_CHECKLIST.md` on the existing isolated PR #21 branch. Re-read the five top sections after commit. Keep PR #21 in draft and do not merge while issue #19 remains unresolved.
+
+---
+
 ## 2026-12-10 — Rotation audit and LIVE status
 
 Repository selected after an installed-account inventory and direct repository/file access checks. This checkpoint is based on the current `main` source SHA `4e55e5b783846add0e85e389787d6c9e799576da`, the latest independent owner-recorded public audit in issue #19 (2026-12-09 09:39 EST), current Actions/PR records, and a read-only competitor review.
