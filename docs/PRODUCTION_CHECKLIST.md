@@ -1,3 +1,24 @@
+## 2026-12-11 follow-up — canonical LIVE probe results
+
+- [x] Expected main SHA obtained from the live Git ref: `4e55e5b783846add0e85e389787d6c9e799576da`.
+- [x] Apex `https://cubaresort.ca/`: exact current SHA + all current first-party release-asset SHA-256 hashes passed in read-only job [150043481437](https://github.com/takatakca/CUBARESORT.CA/actions/runs/48802268295/job/150043481437).
+- [x] WWW `https://www.cubaresort.ca/`: same exact current SHA + all current first-party release-asset SHA-256 hashes passed.
+- [x] Public DNS preflight passed; web host target `31.220.96.134`, mail kept on separate hostnames.
+- [x] Node22 validate/build run [48802267575](https://github.com/takatakca/CUBARESORT.CA/actions/runs/48802267575) passed.
+- [x] Production container and read-only PR diagnostic workflow [48802268295](https://github.com/takatakca/CUBARESORT.CA/actions/runs/48802268295) passed.
+- [ ] Native deployment receipt from the existing VPS2 Coolify application.
+- [ ] Evidence that normal GitHub App main-push webhook delivery reaches/deploys the existing VPS2 resource.
+- [ ] Fresh Pages exact-SHA check (latest owner-recorded evidence remains Dec9; this Dec11 diagnostic did not probe Pages).
+- [ ] `/healthz` fresh check (this diagnostic was release/manifest/DNS only; latest evidence remains Dec9).
+- [ ] Actual mail send/receive acceptance.
+- [ ] Real-device/mobile and screen-reader acceptance, image-rights/source reconfirmation.
+- [ ] Owner/admin review of unprotected main branch status before any ruleset change.
+- [ ] Google Drive synchronization; connector remains disabled by admin and installation unavailable.
+
+Generated sslip.io diagnostic host returned HTTP 418, while canonical apex and www passed; do not treat that separate route as a canonical-site failure. The exact-current-main job was skipped because the Actions event was a PR; the completed read-only PR diagnostic did not deploy anything. Keep issue #19 open until the native receipt and ordinary webhook proof exist.
+
+---
+
 ## 2026-12-11 — Latest acceptance snapshot
 
 - [x] Main SHA directly fetched: `4e55e5b783846add0e85e389787d6c9e799576da`; no main update or production change made in this session.
