@@ -1,3 +1,21 @@
+## 2026-12-11 follow-up — canonical apex/www LIVE confirmed
+
+A fresh read-only Actions probe on 2026-12-11 fetched expected main directly from Git and verified both canonical production hostnames:
+
+- Apex `https://cubaresort.ca/`: exact SHA `4e55e5b783846add0e85e389787d6c9e799576da` and SHA-256 integrity for every current release asset — PASS.
+- WWW `https://www.cubaresort.ca/`: same exact SHA and full release-asset SHA-256 verification — PASS.
+- Public DNS preflight — PASS; web A target `31.220.96.134`, mail remains on separate hostnames.
+- Generated sslip.io diagnostic route still returns HTTP 418; it is not the canonical apex/www host and neither canonical result failed.
+- Node22 static validation/build run [48802267575](https://github.com/takatakca/CUBARESORT.CA/actions/runs/48802267575) and production-container/read-only diagnostic workflow [48802268295](https://github.com/takatakca/CUBARESORT.CA/actions/runs/48802268295) completed success. The main-push-only exact-live job was skipped because the trigger was a PR, not a main push.
+
+This is current public LIVE byte verification, not evidence of a new deployment. Issue #19 remains open solely for the missing native deployment receipt from the existing VPS2 Coolify resource and proof that the normal GitHub App main-push webhook deploys to that same resource. Do not push/merge main to test the webhook, create a duplicate app or alter DNS/MX.
+
+The 2026-12-09 Pages proof remains the latest Pages evidence; the Dec11 workflow did not inspect Pages or `/healthz`. Functional mail delivery remains untested.
+
+Google Drive was not updated: its connector is disabled by admin and installation is unavailable in the current environment.
+
+---
+
 ## 2026-12-11 — Current continuation status
 
 Current `main` was fetched directly and remains `4e55e5b783846add0e85e389787d6c9e799576da` (latest main commit dated 2026-12-06 15:21:35 UTC). No main push, merge, production action or DNS/MX change occurred in this session.
