@@ -1,3 +1,22 @@
+## 2026-12-11 — Production receipt and preview distinction
+
+Direct GitHub fetch confirms `main` remains `4e55e5b783846add0e85e389787d6c9e799576da` (main commit dated 2026-12-06 15:21:35 UTC).
+
+Latest usable canonical production evidence remains the owner-recorded issue #19 audit from 2026-12-09 09:39 EST: apex/www/Pages reported the same current SHA; manifest 34/34 matched; sampled first-party SHA-256 5/5 matched; `/healthz` returned HTTP 200 `ok` on apex/www. This session reattempted direct reads of apex/www release.json and health endpoints on 2026-12-11; the web tool returned them inaccessible. No fresh production pass is claimed.
+
+PR #21's Vercel GitHub status returned `success` / deployment completed on 2026-12-10 22:50:20 UTC, with a **PR preview** at `https://cubaresort-ca-git-docs-rotation-362029-takatakcas-projects.vercel.app` (the authoritative URL is also recorded in the PR bot comment). It is not the Coolify production resource, not apex/www, and not a native VPS2 deployment receipt. It does not close issue #19 or establish normal GitHub App webhook delivery.
+
+Issue #19 remains open pending:
+- Native deployment receipt from the existing Coolify VPS2 application for current main.
+- Evidence that the ordinary GitHub App main-push webhook reaches/deploys that same existing resource.
+- Post-receipt exact full-SHA and every-current-manifest verification on apex and www, public mail-safe DNS, and `/healthz`.
+
+Do not create another application, change DNS/MX, expose secrets, deploy manually without owner-authorized existing-controller access, or push main simply to trigger a webhook. Current branch metadata also reports main unprotected/required checks off; review as a separate owner/admin decision before modifying governance settings.
+
+Google Drive handoff was not updated: connector is disabled by admin in the available integration registry and browser context is unavailable. GitHub docs are updated separately.
+
+---
+
 ## 2026-12-10 — Latest public release evidence and remaining controller proof
 
 Latest owner-recorded independent read-only audit (issue #19; 2026-12-09 09:39 EST) reports current main `4e55e5b783846add0e85e389787d6c9e799576da` at apex, www and Pages; 34/34 manifest entries matched; sampled first-party files matched 5/5; `/healthz` returned HTTP 200 `ok` on both canonical domains.
