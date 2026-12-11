@@ -1,3 +1,21 @@
+## 2026-12-11 — Current continuation status
+
+Current `main` was fetched directly and remains `4e55e5b783846add0e85e389787d6c9e799576da` (latest main commit dated 2026-12-06 15:21:35 UTC). No main push, merge, production action or DNS/MX change occurred in this session.
+
+The latest usable exact-LIVE evidence remains issue #19's owner-recorded 2026-12-09 09:39 EST audit: apex, www and Pages all reported the same full SHA; 34/34 release-manifest entries matched; 5/5 sampled first-party files matched their SHA-256 values; `/healthz` returned HTTP 200 `ok` on apex and www. Direct raw endpoint reads on 2026-12-11 were inaccessible through the available web tool, so this session does not claim fresh production verification.
+
+PR #21 remains an open draft, documentation only. Its Vercel status reported successful deployment of the PR preview (not production). Before this refresh its branch compared to main as 5 commits ahead / 0 behind, with exactly five documentation files changed. PRs #18 and #20 remain open/unmerged.
+
+Issue #19 remains the operational P0: native deployment receipt from the existing VPS2 Coolify application and proof that normal GitHub App main-push delivery reaches the same resource are missing. Obtain owner-authorized VPS2 access and those exact receipts; do not force a deployment by pushing main or create a duplicate application.
+
+Current GitHub metadata reports `main.protected=false` and required-status-check enforcement off. This is a separate owner/admin governance decision; no branch rules were changed.
+
+Google Drive connector lookup reports disabled by admin and installation unavailable; connected-browser context is also unavailable. No Drive notes were updated. No email was sent or edited.
+
+[Latest dated handoff](AGENT_HANDOFF.md).
+
+---
+
 ## 2026-12-10 — Rotation LIVE checkpoint
 
 The public editorial site is reported current on main `4e55e5b783846add0e85e389787d6c9e799576da` by the independent read-only audit recorded in issue #19 on 2026-12-09 09:39 EST: apex, www and Pages all returned the same release SHA; the 34-entry manifest matched across hosts; five first-party file digests and `/healthz` passed on apex/www. A fresh raw endpoint read on 2026-12-10 was unavailable through this session's web tool and is not represented as a new probe.
