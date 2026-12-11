@@ -1,3 +1,21 @@
+## 2026-12-11 follow-up — read-only canonical production verification
+
+Workflow [48802268295](https://github.com/takatakca/CUBARESORT.CA/actions/runs/48802268295), read-only diagnostic job [150043481437](https://github.com/takatakca/CUBARESORT.CA/actions/runs/48802268295/job/150043481437), determined expected main by querying the current Git ref. Expected SHA: `4e55e5b783846add0e85e389787d6c9e799576da`.
+
+Results:
+- `npm run check:domain-dns`: PASS — public web DNS targets `31.220.96.134`; mail uses separate hostnames.
+- `https://cubaresort.ca/`: PASS — exact current main SHA, expected homepage/application/stylesheet/hotel directory, and SHA-256 integrity for all current release assets.
+- `https://www.cubaresort.ca/`: PASS — exact same current main SHA and all current release-asset hashes.
+- Generated Contabo sslip.io diagnostic URL: `release.json` HTTP 418. This is a distinct diagnostic hostname; it does not invalidate the independent apex and www passes.
+- The workflow's required main-push exact-live job was skipped because this was a PR event. This run did not deploy or change production.
+- Node22 static test/build run [48802267575](https://github.com/takatakca/CUBARESORT.CA/actions/runs/48802267575) and the overall production-container/read-only diagnostic workflow [48802268295](https://github.com/takatakca/CUBARESORT.CA/actions/runs/48802268295) completed success.
+
+**Still not proven:** native deployment receipt from the existing VPS2 Coolify application and normal GitHub App webhook delivery to that same resource. Keep issue #19 open until both exist. This read-only public result verifies the sites are now serving current main; it does not prove which controller delivered that revision or that future automatic pushes work.
+
+The latest Pages exact-SHA evidence remains the owner-recorded Dec9 audit; this Dec11 job did not probe Pages or `/healthz`. Actual mail delivery remains untested.
+
+---
+
 ## 2026-12-11 — Production receipt and preview distinction
 
 Direct GitHub fetch confirms `main` remains `4e55e5b783846add0e85e389787d6c9e799576da` (main commit dated 2026-12-06 15:21:35 UTC).
