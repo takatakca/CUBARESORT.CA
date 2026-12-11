@@ -1,3 +1,22 @@
+## 2026-12-11 — Latest acceptance snapshot
+
+- [x] Main SHA directly fetched: `4e55e5b783846add0e85e389787d6c9e799576da`; no main update or production change made in this session.
+- [x] Latest usable public LIVE audit (owner-recorded 2026-12-09 09:39 EST in issue #19): apex/www/Pages same SHA; 34/34 manifest matches; 5/5 sampled first-party file SHA-256 checks; apex/www `/healthz` returned HTTP 200 `ok`.
+- [x] PR #21 docs-only Vercel branch preview status returned success; it is explicitly not production.
+- [ ] Fresh public apex/www `release.json`, full manifest and health probe. Attempts on 2026-12-11 were inaccessible through the web retrieval tool; this is unverified, not a failure result.
+- [ ] Native VPS2 Coolify deployment receipt for current main.
+- [ ] Proof the ordinary GitHub App main-push webhook deploys to that same existing VPS2 resource.
+- [ ] Real-device/mobile and screen-reader acceptance.
+- [ ] Image-rights and source reconfirmation.
+- [ ] Functional mail send/receive test (not attempted; no email sent).
+- [ ] Operator/supplier/legal/privacy/tenant acceptance before any commercial booking, payment or personal-data flow.
+- [ ] Google Drive note synchronization. Connector reports `DISABLED_BY_ADMIN` / installation unavailable; browser context could not be accessed. GitHub update is not a Drive update.
+- [ ] Owner/admin review of GitHub `main` protection; read-only branch metadata reports `protected=false` and required-status-check enforcement off. No policy change made.
+
+Keep PRs #18/#20 unmerged and PR #21 in draft until issue #19's deployment-control gate is satisfied. No main push to provoke deployment, no duplicate application, no DNS/MX or Coolify config edits, no secret handling or external messages.
+
+---
+
 ## 2026-12-10 — Latest LIVE acceptance snapshot
 
 - [x] Public apex and www reported serving current main `4e55e5b783846add0e85e389787d6c9e799576da` by the independent read-only audit recorded in issue #19 on 2026-12-09 09:39 EST.
