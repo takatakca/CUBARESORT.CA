@@ -1,3 +1,61 @@
+## 2026-12-11 follow-up — canonical LIVE probe results
+
+- [x] Expected main SHA obtained from the live Git ref: `4e55e5b783846add0e85e389787d6c9e799576da`.
+- [x] Apex `https://cubaresort.ca/`: exact current SHA + all current first-party release-asset SHA-256 hashes passed in read-only job [150043481437](https://github.com/takatakca/CUBARESORT.CA/actions/runs/48802268295/job/150043481437).
+- [x] WWW `https://www.cubaresort.ca/`: same exact current SHA + all current first-party release-asset SHA-256 hashes passed.
+- [x] Public DNS preflight passed; web host target `31.220.96.134`, mail kept on separate hostnames.
+- [x] Node22 validate/build run [48802267575](https://github.com/takatakca/CUBARESORT.CA/actions/runs/48802267575) passed.
+- [x] Production container and read-only PR diagnostic workflow [48802268295](https://github.com/takatakca/CUBARESORT.CA/actions/runs/48802268295) passed.
+- [ ] Native deployment receipt from the existing VPS2 Coolify application.
+- [ ] Evidence that normal GitHub App main-push webhook delivery reaches/deploys the existing VPS2 resource.
+- [ ] Fresh Pages exact-SHA check (latest owner-recorded evidence remains Dec9; this Dec11 diagnostic did not probe Pages).
+- [ ] `/healthz` fresh check (this diagnostic was release/manifest/DNS only; latest evidence remains Dec9).
+- [ ] Actual mail send/receive acceptance.
+- [ ] Real-device/mobile and screen-reader acceptance, image-rights/source reconfirmation.
+- [ ] Owner/admin review of unprotected main branch status before any ruleset change.
+- [ ] Google Drive synchronization; connector remains disabled by admin and installation unavailable.
+
+Generated sslip.io diagnostic host returned HTTP 418, while canonical apex and www passed; do not treat that separate route as a canonical-site failure. The exact-current-main job was skipped because the Actions event was a PR; the completed read-only PR diagnostic did not deploy anything. Keep issue #19 open until the native receipt and ordinary webhook proof exist.
+
+---
+
+## 2026-12-11 — Latest acceptance snapshot
+
+- [x] Main SHA directly fetched: `4e55e5b783846add0e85e389787d6c9e799576da`; no main update or production change made in this session.
+- [x] Latest usable public LIVE audit (owner-recorded 2026-12-09 09:39 EST in issue #19): apex/www/Pages same SHA; 34/34 manifest matches; 5/5 sampled first-party file SHA-256 checks; apex/www `/healthz` returned HTTP 200 `ok`.
+- [x] PR #21 docs-only Vercel branch preview status returned success; it is explicitly not production.
+- [ ] Fresh public apex/www `release.json`, full manifest and health probe. Attempts on 2026-12-11 were inaccessible through the web retrieval tool; this is unverified, not a failure result.
+- [ ] Native VPS2 Coolify deployment receipt for current main.
+- [ ] Proof the ordinary GitHub App main-push webhook deploys to that same existing VPS2 resource.
+- [ ] Real-device/mobile and screen-reader acceptance.
+- [ ] Image-rights and source reconfirmation.
+- [ ] Functional mail send/receive test (not attempted; no email sent).
+- [ ] Operator/supplier/legal/privacy/tenant acceptance before any commercial booking, payment or personal-data flow.
+- [ ] Google Drive note synchronization. Connector reports `DISABLED_BY_ADMIN` / installation unavailable; browser context could not be accessed. GitHub update is not a Drive update.
+- [ ] Owner/admin review of GitHub `main` protection; read-only branch metadata reports `protected=false` and required-status-check enforcement off. No policy change made.
+
+Keep PRs #18/#20 unmerged and PR #21 in draft until issue #19's deployment-control gate is satisfied. No main push to provoke deployment, no duplicate application, no DNS/MX or Coolify config edits, no secret handling or external messages.
+
+---
+
+## 2026-12-10 — Latest LIVE acceptance snapshot
+
+- [x] Public apex and www reported serving current main `4e55e5b783846add0e85e389787d6c9e799576da` by the independent read-only audit recorded in issue #19 on 2026-12-09 09:39 EST.
+- [x] GitHub Pages fallback reported serving the same full SHA.
+- [x] Full current release manifest matched across apex, www and Pages (34/34 entries).
+- [x] Five sampled first-party file bytes matched SHA-256 manifest entries on apex and www (5/5).
+- [x] `/healthz` returned HTTP 200 `ok` on apex and www.
+- [ ] Native deployment receipt from the existing VPS2 Coolify application.
+- [ ] Evidence that the ordinary GitHub App main-push webhook reaches/deploys the existing VPS2 resource without manual intervention.
+- [ ] Real-device/mobile and screen-reader acceptance.
+- [ ] Image-rights confirmation.
+- [ ] Functional mail send/receive test (not attempted).
+- [ ] Separate operator/supplier/legal/privacy/tenant acceptance before any commercial booking, payment or personal-data flow.
+
+The 2026-12-10 session could not fetch raw release/health endpoints through its web tool; that tool limitation does not negate the 2026-12-09 audit and is not a new live probe. Main Coolify run 47666432738 had a live-gate failure during the earlier stale-SHA window even though its production-container job passed; Pages run 47666432802 passed. Preserve issue #19 as open until native deployment/webhook evidence is recorded. No new main push or production configuration change is authorized to force this proof.
+
+---
+
 # Current release acceptance — 2026-11-07
 
 Signed: Codex — ChatGPT Work. Evidence: [handoff](AGENT_HANDOFF.md) and [issue #10](https://github.com/takatakca/CUBARESORT.CA/issues/10).

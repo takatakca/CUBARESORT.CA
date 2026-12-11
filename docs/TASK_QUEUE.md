@@ -1,3 +1,49 @@
+## 2026-12-11 follow-up — refreshed public LIVE result
+
+The read-only diagnostic in workflow [48802268295](https://github.com/takatakca/CUBARESORT.CA/actions/runs/48802268295), job [150043481437](https://github.com/takatakca/CUBARESORT.CA/actions/runs/48802268295/job/150043481437), now verifies:
+- **Apex:** exact current main `4e55e5b783846add0e85e389787d6c9e799576da` plus every current first-party SHA-256 asset — PASS.
+- **WWW:** same exact main SHA and all current first-party SHA-256 assets — PASS.
+- **Mail-safe public DNS preflight:** PASS; mail remains separate from web.
+- **Generated sslip.io diagnostic host:** HTTP 418. It is a separate diagnostic route, not apex or www.
+- **Node22 source validation/build:** [48802267575](https://github.com/takatakca/CUBARESORT.CA/actions/runs/48802267575) success. **Production container and PR read-only diagnostics:** run 48802268295 success. Its main-push-only exact-live job was skipped for the PR event.
+
+1. **P0 — Native VPS2 deployment receipt + ordinary webhook proof.** The canonical public site now passes exact-SHA/full-manifest verification, but issue #19 stays open pending the native receipt from the existing Coolify VPS2 application and proof that a normal GitHub App main-push event reaches/deploys that same resource. Do not create a second app, use secrets, alter DNS/MX, or merge/push main just to force this test.
+2. **Hold PRs #18/#20 and keep #21 a draft.** PR #21 documentation branch now has green Node22/build and container/read-only-LIVE workflows; this is not the required main-push deployment acceptance. The exact-live job being skipped on PR events is expected.
+3. **P1 — main-branch governance.** Current GitHub metadata reports `main.protected=false` and required checks off. Owner/admin review must account for the existing deployment App before any rules change.
+4. **P1 — human acceptance.** Real-device/mobile, screen-reader and image-rights/source reconfirmation remain separate.
+5. **Separate — mail.** DNS separation passes; actual mail send/receive remains untested. No test email without explicit approval.
+6. **Separate — commercial scope.** Portal remains editorial only. Do not activate supplier bookings, prices, payment or personal-data capture without approved operator, supplier, legal, privacy and tenant controls.
+7. **Google Drive synchronization.** Still blocked: the Google Drive integration is disabled by admin and installation is unavailable. GitHub notes were updated; no Drive update is claimed.
+
+---
+
+## 2026-12-11 — Active continuation queue
+
+1. **P0 — Existing Coolify VPS2 receipt + ordinary webhook proof (owner-gated).** Issue [#19](https://github.com/takatakca/CUBARESORT.CA/issues/19) stays open. Public current-SHA evidence is the owner-recorded Dec 9 read-only audit (apex/www/Pages same SHA `4e55e5b783846add0e85e389787d6c9e799576da`; manifest 34/34; sampled SHA-256 5/5; apex/www health 200). Required: authorized access to the existing VPS2 controller, native deployment receipt tied to current main, then a normal main-push webhook receipt proving automated delivery to that same resource. Recheck full manifest + health after deployment. No duplicate app, DNS/MX edit, secret use or speculative main push.
+2. **Hold PR #18 and #20.** Both remain open/unmerged pending issue #19's release-control gate and normal review.
+3. **PR #21 — documentation-only draft.** The PR preview has a Vercel `success` status but this is not production and does not prove GitHub Actions tests. Keep draft/unmerged while #19 is open. It contains only the five project continuity notes.
+4. **P1 — main-branch governance.** Current GitHub read-only metadata reports `protected=false` and required checks off. Owner/admin review is needed; verify compatibility with the existing Coolify GitHub App before enforcing rules. No change made.
+5. **P1 — human acceptance.** Real-device/mobile and screen-reader checks plus image-rights/source reconfirmation remain separate.
+6. **Separate — mail.** End-to-end mail send/receive has not been tested. No test email without explicit per-item approval.
+7. **Separate — commercial activation.** The portal remains editorial only. Approved operator/supplier/legal/tenant/privacy/payment controls are required before live quotes, bookings, payment or lead collection.
+8. **External handoff copy.** Google Drive notes are not synchronized in this session: the Google Drive connector is disabled by admin and its installation is unavailable. Do not represent GitHub updates as Drive updates; retry only when the authorized Drive integration is available.
+
+Latest raw endpoint reads attempted on 2026-12-11 via the web tool were inaccessible; this is not an outage finding and not a fresh LIVE pass.
+
+---
+
+## 2026-12-10 — Current LIVE queue
+
+1. **P0 — Close deployment-control evidence, not the public-site release.** Public main `4e55e5b783846add0e85e389787d6c9e799576da` was independently reported LIVE/current on 2026-12-09 (apex/www/Pages same SHA; 34/34 manifest matches; five sampled SHA-256 files and both health checks passed). Issue #19 remains open for the native VPS2 Coolify deployment receipt and proof of normal GitHub App webhook delivery. Owner-authorized access to the existing controller is required. No duplicate app, DNS/MX edit, secret handling or speculative main push.
+2. **Hold PRs #18 and #20.** Both remain open and unmerged pending issue #19's release-control evidence and normal review. PR #18 has recorded passing Node22/container checks; PR #20 adds safe observed-SHA diagnostics without changing the release integrity gate.
+3. **P1 — Human acceptance.** Real mobile/device and screen-reader checks, image/license review and source reconfirmation remain open.
+4. **Separate — Mail.** End-to-end mail send/receive has not been tested. No test email without per-item approval.
+5. **Separate commercial scope.** The current site is editorial only. Operator/supplier/legal/tenant/privacy/payment approvals are required before booking, payment or lead collection.
+
+The latest direct endpoint retrieval attempted in this session (2026-12-10) was refused by the web tool; this is not evidence of an outage. The last usable read-only exact-live evidence is the 2026-12-09 owner audit in issue #19.
+
+---
+
 ## 2026-12-06 — LIVE-only finalization checkpoint
 
 - **Verified existing LIVE baseline:** main `dcbed81a5de02c90d76ffe8f34473f06567afbd4`, main Coolify/container/live Actions run 47607177718 success, Pages run 47607177648 success. PR #16 merged. Apex/www mandatory release SHA-256 and mail-safe DNS gate remains intact. Distinguish CI public domain success from unproven native VPS2 webhook delivery.

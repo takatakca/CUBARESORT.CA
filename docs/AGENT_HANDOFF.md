@@ -1,3 +1,83 @@
+## 2026-12-11 follow-up — fresh canonical LIVE confirmation
+
+- Main remains `4e55e5b783846add0e85e389787d6c9e799576da`; the PR's read-only diagnostic obtained this expected SHA directly from `git ls-remote origin refs/heads/main`.
+- Static validation/build run [48802267575](https://github.com/takatakca/CUBARESORT.CA/actions/runs/48802267575) completed **success**.
+- Production container + diagnostic workflow [48802268295](https://github.com/takatakca/CUBARESORT.CA/actions/runs/48802268295) completed **success**. The production container image, health/integrity and private-path isolation job passed. The separate read-only LIVE hostname diagnostic job passed. The main-push-only exact-live job was **skipped** because this was a PR event; do not describe this as a new deployment or native Coolify receipt.
+- Read-only probe details from job [150043481437](https://github.com/takatakca/CUBARESORT.CA/actions/runs/48802268295/job/150043481437):
+  - `npm run check:domain-dns`: **PASS** — public web DNS targets `31.220.96.134`; mail uses separate hostnames. Mail delivery remains untested.
+  - Apex `https://cubaresort.ca/`: **PASS** — exact current main SHA, homepage/application/stylesheet/hotel directory and SHA-256 integrity for **all current release assets**.
+  - WWW `https://www.cubaresort.ca/`: **PASS** — same exact current main SHA and all-current-release-assets SHA-256 integrity.
+  - Generated Contabo `sslip.io` diagnostic host: `release.json` returned HTTP 418. This is not either canonical production hostname; apex and www passed independently. Do not turn this into an apex/www failure, and do not change routing to suppress it.
+- The above is direct, fresh production byte verification at the time of the 2026-12-11 Actions run, despite the generic web retrieval tool refusing direct URL fetches. The independent owner-recorded Dec 9 Pages result remains the latest Pages proof; the Dec 11 diagnostic did not probe Pages or `/healthz`.
+- **Still open P0:** issue #19's native deployment receipt for the existing VPS2 Coolify resource and proof of the normal GitHub App main-push webhook delivery. Public apex/www now pass current main, but that alone does not prove which controller deployed them or that the routine webhook operates. Keep issue #19 open until the native receipt and ordinary webhook proof are recorded. No new main push/merge, duplicate app, server action, DNS/MX edit or secret use.
+- PR #21 branch's checks are green: Vercel branch preview status success; Node22 static tests/build success; production container success; read-only LIVE diagnostic success; main-push exact-live gate skipped by event design. The preview itself is not production.
+- Google Drive remains unavailable in this session: the Google Drive connector is `DISABLED_BY_ADMIN` / installation unavailable, and the connected-browser reader lacks its originating browser context. No Drive file has been modified. No email was sent or edited.
+
+---
+
+## 2026-12-11 — Resumed rotation: current repo/PR/Drive audit
+
+Signed: ChatGPT — GPT-6.
+
+### Source and branch state
+- Reconfirmed `main` by directly fetching the branch: `4e55e5b783846add0e85e389787d6c9e799576da`, commit dated 2026-12-06 15:21:35 UTC. No main update or production push was made in this session.
+- Read-only GitHub branch metadata reports `main.protected=false`, with required-status-check enforcement `off`. No protection setting was changed. Review and enforcement remain an owner/admin decision; coordinate any future rule with the existing deployment App.
+- PR #21 remains an open **draft**. Its current head before this documentation refresh was `16bb26b1591b0ffedda617867370967a6b7fd087`, five documentation-only commits ahead of main, zero behind, and comparison showed exactly the five documentation files listed below.
+- GitHub returned a Vercel status `success` / `Deployment has completed` for PR #21 at 2026-12-10 22:50:20 UTC. This is the branch preview `https://cubaresort-ca-git-docs-rotation-362029-takatakcas-projects.vercel.app`, **not** the production domains and not evidence of a Coolify deployment. The bot reported the preview as Ready. No PR Actions/check-run result was established from that status; do not call it test-suite success.
+- PR #18 and PR #20 remain open and unmerged. No merge was performed.
+
+### Production status and P0
+- Last usable public exact-LIVE evidence remains the owner-recorded read-only audit in issue #19, 2026-12-09 09:39 EST: apex, www and Pages all reported SHA `4e55e5b783846add0e85e389787d6c9e799576da`; manifest 34/34 matched; sampled file SHA-256 checks 5/5 matched; `/healthz` was HTTP 200 `ok` on apex and www.
+- A direct read of apex/www `release.json` and `/healthz` was attempted again on 2026-12-11 through the available web retrieval path; all four URLs were reported inaccessible to that tool. This is a tool-access limitation, not proof of a production outage, and not fresh LIVE verification.
+- Issue [#19](https://github.com/takatakca/CUBARESORT.CA/issues/19) remains open. No native receipt for the existing VPS2 Coolify application and no proof of normal GitHub App webhook delivery are recorded. Do not create a new app, alter DNS/MX, use secrets, or push main only to trigger deployment. Required next action is an owner-authorized session on the existing VPS2 controller, capture its native deployment receipt, then prove the next ordinary main-push webhook reaches that same resource and verify all current manifest entries plus health on apex/www.
+- The main branch itself is still unprotected in the current read-only metadata. Treat this as a separate owner/admin governance gap; do not silently turn on branch rules because deployment compatibility must be checked first.
+
+### Google Drive and communications
+- Google Drive was searched in available integrations. Its connector is reported `DISABLED_BY_ADMIN` with installation unavailable. The connected-browser reader also refused because the originating browser context is unavailable. Therefore no Google Drive document could be read or updated here; the existing Drive handoff remains untouched. The ChatGPT file library is not Google Drive and was not substituted.
+- No email was sent or edited; no draft was created. No external messages, supplier contacts, purchases, payments or reservations were made.
+
+### Documentation refresh
+This dated refresh updates only `docs/AGENT_HANDOFF.md`, `docs/PROJECT_STATUS.md`, `docs/TASK_QUEUE.md`, `docs/DEPLOYMENT.md`, and `docs/PRODUCTION_CHECKLIST.md` on the existing isolated PR #21 branch. Re-read the five top sections after commit. Keep PR #21 in draft and do not merge while issue #19 remains unresolved.
+
+---
+
+## 2026-12-10 — Rotation audit and LIVE status
+
+Repository selected after an installed-account inventory and direct repository/file access checks. This checkpoint is based on the current `main` source SHA `4e55e5b783846add0e85e389787d6c9e799576da`, the latest independent owner-recorded public audit in issue #19 (2026-12-09 09:39 EST), current Actions/PR records, and a read-only competitor review.
+
+### Public production evidence (latest verifiable audit: 2026-12-09)
+
+- `https://cubaresort.ca/release.json`, `https://www.cubaresort.ca/release.json`, and the GitHub Pages fallback returned HTTP 200 and reported main SHA `4e55e5b783846add0e85e389787d6c9e799576da`.
+- The release manifest matched across apex, www and Pages: 34/34 entries.
+- Five sampled first-party files matched their manifest SHA-256 values on apex and www: `index.html`, `assets/app.js`, `assets/catalog.js`, `assets/hotels.js`, `assets/config.js` (5/5).
+- `/healthz` returned HTTP 200 `ok` on apex and www.
+- The current session could not independently fetch the raw release/health endpoints on 2026-12-10 because the web retrieval tool reported those URLs inaccessible. That tool limitation is not evidence of a site outage; do not upgrade the 2026-12-09 evidence into a fresh 2026-12-10 probe.
+
+### CI and pull requests
+
+- Main push commit `4e55e5b783846add0e85e389787d6c9e799576da`: Pages run [47666432802](https://github.com/takatakca/CUBARESORT.CA/actions/runs/47666432802) succeeded.
+- Coolify run [47666432738](https://github.com/takatakca/CUBARESORT.CA/actions/runs/47666432738): production container build/health/integrity passed; the exact-live job failed on 2026-12-06 while both public domains still served the older `dcbed81` release. The later 2026-12-09 owner-recorded public check reports that mismatch subsequently reconciled.
+- PR #18 (crawlable trilingual itinerary pages) remains open/unmerged. Recorded Node 22 and production-container CI runs [47668515996](https://github.com/takatakca/CUBARESORT.CA/actions/runs/47668515996) and [47668516008](https://github.com/takatakca/CUBARESORT.CA/actions/runs/47668516008) succeeded; the owner handoff records 64/64 tests.
+- PR #20 (safe observed-SHA diagnostic) remains open/unmerged. Do not merge either PR until issue #19's main-release/deployment gate is cleared and the PR diffs are reviewed against current main.
+
+### P0 deployment-control blocker
+
+Issue [#19](https://github.com/takatakca/CUBARESORT.CA/issues/19) remains open because the native deployment receipt from the existing VPS2 Coolify application and proof of normal GitHub App webhook delivery are not recorded. The public site is reported LIVE/current as of the 2026-12-09 audit, but automated deployment continuity is not yet certified.
+
+Next owner-dependent step: inspect the existing VPS2 controller and existing application/webhook, obtain its native deployment receipt, and prove the normal main-push delivery path. Do not create a duplicate application, push/merge a new main commit merely to trigger a deployment, modify DNS/MX, or expose credentials. Keep issue #19 open until its stated evidence exists.
+
+### Competitor and product boundary
+
+[Travelnet Cuba](https://www.travelnetcuba.com/en/) currently markets bookable hotels, tours, excursions, car rental and multi-stop city/beach combinations, and its page advertises more than 300 Cuban hotels. CUBARESORT's current scope is a trilingual editorial discovery portal, directory, guides and local trip notebook. It does not provide live room inventory, supplier rates, confirmed bookings or online payments. Preserve that distinction; do not fabricate commercial capability or copy competitor content.
+
+Separate human/owner acceptance remains: real mail delivery test, real-device/mobile and screen-reader checks, and image-rights confirmation. Commercial bookings/payments/leads require separately approved operator, supplier, legal, privacy and tenant prerequisites.
+
+### Session safety and documentation gate
+
+This audit changes documentation only on an isolated branch. No application code, production configuration, DNS/MX, secrets, purchases, external messages, bookings or payments are changed. Do not merge this documentation branch to main or claim a new deployment from it until issue #19's release-control evidence is resolved.
+
+---
+
 ## 2026-12-06 — LIVE-only finalization: verified release baseline and source-backed combined routes (work branch)
 
 Signed: GPT-6 — OpenAI, 2026-12-06.

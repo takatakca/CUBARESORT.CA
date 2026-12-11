@@ -1,3 +1,52 @@
+## 2026-12-11 follow-up — read-only canonical production verification
+
+Workflow [48802268295](https://github.com/takatakca/CUBARESORT.CA/actions/runs/48802268295), read-only diagnostic job [150043481437](https://github.com/takatakca/CUBARESORT.CA/actions/runs/48802268295/job/150043481437), determined expected main by querying the current Git ref. Expected SHA: `4e55e5b783846add0e85e389787d6c9e799576da`.
+
+Results:
+- `npm run check:domain-dns`: PASS — public web DNS targets `31.220.96.134`; mail uses separate hostnames.
+- `https://cubaresort.ca/`: PASS — exact current main SHA, expected homepage/application/stylesheet/hotel directory, and SHA-256 integrity for all current release assets.
+- `https://www.cubaresort.ca/`: PASS — exact same current main SHA and all current release-asset hashes.
+- Generated Contabo sslip.io diagnostic URL: `release.json` HTTP 418. This is a distinct diagnostic hostname; it does not invalidate the independent apex and www passes.
+- The workflow's required main-push exact-live job was skipped because this was a PR event. This run did not deploy or change production.
+- Node22 static test/build run [48802267575](https://github.com/takatakca/CUBARESORT.CA/actions/runs/48802267575) and the overall production-container/read-only diagnostic workflow [48802268295](https://github.com/takatakca/CUBARESORT.CA/actions/runs/48802268295) completed success.
+
+**Still not proven:** native deployment receipt from the existing VPS2 Coolify application and normal GitHub App webhook delivery to that same resource. Keep issue #19 open until both exist. This read-only public result verifies the sites are now serving current main; it does not prove which controller delivered that revision or that future automatic pushes work.
+
+The latest Pages exact-SHA evidence remains the owner-recorded Dec9 audit; this Dec11 job did not probe Pages or `/healthz`. Actual mail delivery remains untested.
+
+---
+
+## 2026-12-11 — Production receipt and preview distinction
+
+Direct GitHub fetch confirms `main` remains `4e55e5b783846add0e85e389787d6c9e799576da` (main commit dated 2026-12-06 15:21:35 UTC).
+
+Latest usable canonical production evidence remains the owner-recorded issue #19 audit from 2026-12-09 09:39 EST: apex/www/Pages reported the same current SHA; manifest 34/34 matched; sampled first-party SHA-256 5/5 matched; `/healthz` returned HTTP 200 `ok` on apex/www. This session reattempted direct reads of apex/www release.json and health endpoints on 2026-12-11; the web tool returned them inaccessible. No fresh production pass is claimed.
+
+PR #21's Vercel GitHub status returned `success` / deployment completed on 2026-12-10 22:50:20 UTC, with a **PR preview** at `https://cubaresort-ca-git-docs-rotation-362029-takatakcas-projects.vercel.app` (the authoritative URL is also recorded in the PR bot comment). It is not the Coolify production resource, not apex/www, and not a native VPS2 deployment receipt. It does not close issue #19 or establish normal GitHub App webhook delivery.
+
+Issue #19 remains open pending:
+- Native deployment receipt from the existing Coolify VPS2 application for current main.
+- Evidence that the ordinary GitHub App main-push webhook reaches/deploys that same existing resource.
+- Post-receipt exact full-SHA and every-current-manifest verification on apex and www, public mail-safe DNS, and `/healthz`.
+
+Do not create another application, change DNS/MX, expose secrets, deploy manually without owner-authorized existing-controller access, or push main simply to trigger a webhook. Current branch metadata also reports main unprotected/required checks off; review as a separate owner/admin decision before modifying governance settings.
+
+Google Drive handoff was not updated: connector is disabled by admin in the available integration registry and browser context is unavailable. GitHub docs are updated separately.
+
+---
+
+## 2026-12-10 — Latest public release evidence and remaining controller proof
+
+Latest owner-recorded independent read-only audit (issue #19; 2026-12-09 09:39 EST) reports current main `4e55e5b783846add0e85e389787d6c9e799576da` at apex, www and Pages; 34/34 manifest entries matched; sampled first-party files matched 5/5; `/healthz` returned HTTP 200 `ok` on both canonical domains.
+
+Main's 2026-12-06 Coolify run [47666432738](https://github.com/takatakca/CUBARESORT.CA/actions/runs/47666432738) passed the production container job but failed the exact-live job while apex/www served older `dcbed81`. The owner-recorded 2026-12-09 audit reports that public mismatch later reconciled. Pages run [47666432802](https://github.com/takatakca/CUBARESORT.CA/actions/runs/47666432802) succeeded.
+
+**Not certified:** native VPS2 Coolify deployment receipt and routine GitHub App webhook delivery. Issue #19 remains open until both are evidenced. A web-tool fetch of the raw release/health endpoints on 2026-12-10 was refused; do not interpret that as an outage or as refreshed verification.
+
+Keep the existing application/resource, webhook, DNS and independent mail records unchanged. Do not push/merge main just to provoke deployment. Require owner-authorized access to the existing VPS2 controller and record its native deployment ID/commit before closing the incident.
+
+---
+
 ## 2026-12-05 — Canonical LIVE host verification (not the generated diagnostic URL)
 
 READ-ONLY CI [run 47606958826](https://github.com/takatakca/CUBARESORT.CA/actions/runs/47606958826) verified `03d4a28210df45594fdd9fe4245e65d19a2fd956` with the **entire** release asset SHA-256 manifest on BOTH `https://cubaresort.ca/` and `https://www.cubaresort.ca/`, with mail-safe public DNS PASS. Generated `sslip.io` returned HTTP 418 for release.json while public hosts passed. GitHub Pages exact-SHA fallback run 47606688128 attempt 2 passed.
