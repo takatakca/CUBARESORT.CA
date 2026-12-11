@@ -1,3 +1,20 @@
+## 2026-12-11 follow-up — fresh canonical LIVE confirmation
+
+- Main remains `4e55e5b783846add0e85e389787d6c9e799576da`; the PR's read-only diagnostic obtained this expected SHA directly from `git ls-remote origin refs/heads/main`.
+- Static validation/build run [48802267575](https://github.com/takatakca/CUBARESORT.CA/actions/runs/48802267575) completed **success**.
+- Production container + diagnostic workflow [48802268295](https://github.com/takatakca/CUBARESORT.CA/actions/runs/48802268295) completed **success**. The production container image, health/integrity and private-path isolation job passed. The separate read-only LIVE hostname diagnostic job passed. The main-push-only exact-live job was **skipped** because this was a PR event; do not describe this as a new deployment or native Coolify receipt.
+- Read-only probe details from job [150043481437](https://github.com/takatakca/CUBARESORT.CA/actions/runs/48802268295/job/150043481437):
+  - `npm run check:domain-dns`: **PASS** — public web DNS targets `31.220.96.134`; mail uses separate hostnames. Mail delivery remains untested.
+  - Apex `https://cubaresort.ca/`: **PASS** — exact current main SHA, homepage/application/stylesheet/hotel directory and SHA-256 integrity for **all current release assets**.
+  - WWW `https://www.cubaresort.ca/`: **PASS** — same exact current main SHA and all-current-release-assets SHA-256 integrity.
+  - Generated Contabo `sslip.io` diagnostic host: `release.json` returned HTTP 418. This is not either canonical production hostname; apex and www passed independently. Do not turn this into an apex/www failure, and do not change routing to suppress it.
+- The above is direct, fresh production byte verification at the time of the 2026-12-11 Actions run, despite the generic web retrieval tool refusing direct URL fetches. The independent owner-recorded Dec 9 Pages result remains the latest Pages proof; the Dec 11 diagnostic did not probe Pages or `/healthz`.
+- **Still open P0:** issue #19's native deployment receipt for the existing VPS2 Coolify resource and proof of the normal GitHub App main-push webhook delivery. Public apex/www now pass current main, but that alone does not prove which controller deployed them or that the routine webhook operates. Keep issue #19 open until the native receipt and ordinary webhook proof are recorded. No new main push/merge, duplicate app, server action, DNS/MX edit or secret use.
+- PR #21 branch's checks are green: Vercel branch preview status success; Node22 static tests/build success; production container success; read-only LIVE diagnostic success; main-push exact-live gate skipped by event design. The preview itself is not production.
+- Google Drive remains unavailable in this session: the Google Drive connector is `DISABLED_BY_ADMIN` / installation unavailable, and the connected-browser reader lacks its originating browser context. No Drive file has been modified. No email was sent or edited.
+
+---
+
 ## 2026-12-11 — Resumed rotation: current repo/PR/Drive audit
 
 Signed: ChatGPT — GPT-6.
