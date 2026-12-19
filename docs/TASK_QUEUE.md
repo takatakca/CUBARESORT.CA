@@ -1,3 +1,10 @@
+## 2026-12-06 — LIVE mismatch diagnostics (separate PR)
+
+- P0 current main `4e55e5b783846add0e85e389787d6c9e799576da` not proven on apex/www; existing VPS2 deployment/webhook access needed; issue #19 tracks unchanged-SHA redeployment and full SHA-256 receipt.
+- P1 independent diagnostic enhancement exposes only a validated *public* observed Git SHA when live verification fails; no secret-bearing server response or request data. Can be reviewed after CI but should not become a new main release while P0 remains open.
+- P1 editorial source-linked nine itinerary pages pass PR checks in #18; no merge until P0 is actually LIVE.
+- Owner's per-item yes required for purchases, external sends, mail tests and any commercial service/API activation.
+
 ## 2026-12-06 — Next independent work after PR #17
 
 - **P0 LIVE blocked:** main `4e55e5b783846add0e85e389787d6c9e799576da` passed container and Pages but apex/www still served a different SHA (failed required live run 47666432738). Confirm/recover the existing VPS2 Coolify app's native GitHub push webhook and deploy the *unchanged* current main before any further main push. Do not change DNS/MX or create a duplicate app.
