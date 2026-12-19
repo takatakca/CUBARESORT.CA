@@ -14,6 +14,7 @@ import { formatTravelRequest, selectedHotelContext } from "../assets/request.js"
 import { createPreviewServer } from "../scripts/dev-server.mjs";
 import { GUIDE_PATHS, guideTopics, renderGuidePage } from "../scripts/guide-pages.mjs";
 import { itineraries, itineraryCopy } from "../assets/itineraries.js";
+import { ITINERARY_PATHS, renderItineraryPage } from "../scripts/itinerary-pages.mjs";
 import { renderPremium } from "../assets/premium-render.js";
 const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
 
@@ -104,7 +105,7 @@ test("travel guide is a no-PII, no-fake-price UI with tenable SEO evidence and a
   assert.ok(VERIFIED_RELEASE_FILES.includes(asset));
  }
  assert.equal(new Set(VERIFIED_RELEASE_FILES).size,VERIFIED_RELEASE_FILES.length);
- assert.equal(VERIFIED_RELEASE_FILES.length,34);
+ assert.equal(VERIFIED_RELEASE_FILES.length,34+ITINERARY_PATHS.length);
 });
 
 test("destination IDs, translated data and experience relations are sound",()=>{
@@ -304,7 +305,7 @@ test("preview HTTP server exposes only the production static allowlist",async(t)
  });
  t.after(()=>new Promise(resolve=>server.close(resolve)));
  const base="http://127.0.0.1:"+server.address().port;
- for(const path of ["/","/index.html","/assets/app.js","/assets/request.js","/assets/resort-profiles.js","/assets/styles.css","/robots.txt","/assets/guide.css","/assets/guide.js","/guides/fr/cuba.html","/guides/en/cuba.html","/guides/es/cuba.html"]){
+ for(const path of ["/","/index.html","/assets/app.js","/assets/request.js","/assets/resort-profiles.js","/assets/styles.css","/robots.txt","/assets/guide.css","/assets/guide.js","/guides/fr/cuba.html","/guides/en/cuba.html","/guides/es/cuba.html","/itineraries/fr/havana-varadero.html","/itineraries/en/havana-vinales.html","/itineraries/es/cienfuegos-trinidad.html"]){
 
   const response=await fetch(base+path);
   assert.equal(response.status,200,path);
@@ -541,4 +542,33 @@ test("selected LIVE domain release gate requires apex, www and DNS even if gener
  assert.ok(success.includes("Generated diagnostic host: UNVERIFIED (non-gating)"));
  assert.ok(yaml.includes("test \"$(git ls-remote origin refs/heads/main | cut -f1)\" = \"$EXPECTED_SHA\""),"must reject stale-main runs");
  assert.ok(yaml.includes("echo '::error::Coolify did not publish the tested exact-main release over HTTPS'"),"fail closed if LIVE domain validation fails");
+});
+
+
+test("all source-linked routes publish nine usable locale-specific pages with canonical URLs",async()=>{
+ assert.equal(ITINERARY_PATHS.length,9);
+ assert.equal(new Set(ITINERARY_PATHS).size,9);
+ for(const path of ITINERARY_PATHS){
+  const html=renderItineraryPage(path);
+  const [,lang,idFile]=path.split("/"),id=idFile.replace(".html","");
+  const route=itineraries.find(r=>r.id===id);
+  assert.ok(route);
+  assert.ok(VERIFIED_RELEASE_FILES.includes(path),"unchecksummed published page: "+path);
+  assert.ok(html.includes('<html lang="'+lang+'">'));
+  assert.ok(html.includes('href="https://cubaresort.ca/'+path+'"'));
+  assert.ok(html.includes(route.title[lang]));
+  assert.equal((html.match(/rel="alternate" hreflang=/g)||[]).length,3);
+  assert.ok(html.includes('href="../../?lang='+lang+'#itineraries"'));
+  for(const source of route.sources)assert.ok(html.includes(source.url));
+  assert.ok(html.includes('travel.gc.ca/destinations/cuba'));
+  assert.doesNotMatch(html,/(book now|reserva ahora|réserver maintenant|available rooms|réservation confirmée)/i);
+ }
+ for(const lang of ["fr","en","es"]){
+  const html=renderPremium(lang);
+  for(const route of itineraries)assert.ok(html.includes('./itineraries/'+lang+'/'+route.id+'.html'));
+ }
+ assert.throws(()=>renderItineraryPage("itineraries/fr/missing.html"),/Unknown itinerary/);
+ assert.throws(()=>renderItineraryPage("../../secret"),/Unknown itinerary/);
+ const builder=await readFile(resolve(root,"scripts/build.mjs"),"utf8");
+ assert.ok(builder.includes("...PROFILE_PATHS,...ITINERARY_PATHS"),"all routes must be in the canonical sitemap");
 });
