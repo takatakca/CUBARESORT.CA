@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {GUIDE_PATHS,renderGuidePage} from "./guide-pages.mjs";
 import {PROFILE_PATHS,renderProfilePage} from "./premium-pages.mjs";
+import {ITINERARY_PATHS,renderItineraryPage} from "./itinerary-pages.mjs";
 import { VERIFIED_RELEASE_FILES } from "./release-assets.mjs";
 import { dirname, join, resolve } from "node:path";
 
@@ -22,8 +23,9 @@ for(const name of entryFiles)await copyFile(join(root,name),join(output,name));
 await cp(join(root,"assets"),join(output,"assets"),{recursive:true});
 for(const [lang,path] of Object.entries(GUIDE_PATHS)){await mkdir(dirname(join(output,path)),{recursive:true});await writeFile(join(output,path),renderGuidePage(lang));}
 for(const path of PROFILE_PATHS){await mkdir(dirname(join(output,path)),{recursive:true});await writeFile(join(output,path),renderProfilePage(path));}
+for(const path of ITINERARY_PATHS){await mkdir(dirname(join(output,path)),{recursive:true});await writeFile(join(output,path),renderItineraryPage(path));}
 // Every dependency uses this release identity: avoid a new page running cached old modules.
-const paths=[...Object.values(GUIDE_PATHS),...PROFILE_PATHS];
+const paths=[...Object.values(GUIDE_PATHS),...PROFILE_PATHS,...ITINERARY_PATHS];
 for(const filename of await readdir(join(output,'assets'))){
  if(!filename.endsWith('.js'))continue;
  const path=join(output,'assets',filename);

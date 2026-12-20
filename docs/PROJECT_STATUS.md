@@ -1,3 +1,10 @@
+## 2026-12-06 — Current release checkpoint and sourced itinerary pages work
+
+- Last verified GitHub main `4e55e5b783846add0e85e389787d6c9e799576da` from merged PR #17; exact Pages release passed run 47666432802, but existing VPS2 Coolify main 47666432738 **failed mandatory LIVE** apex/www SHA checks (old release still served) after container checks passed. Generated host HTTP 418 persists. No current-main native deployment receipt observed; do not declare the new routes LIVE on custom domains yet.
+- Source-backed editorial multi-stop content is public on Pages. One competitor reviewed: Travelnet Cuba (hotel/tour/excursion/car and multi-stop discovery); CUBARESORT's bookable supplier engine remains blocked by operator/provider authorization.
+- New branch work prepares nine crawlable multilingual pages for the existing three routes with original UNESCO/Cuba Travel context, canonical and hreflang links, full-manifest integrity, accessible source links and responsive/print CSS; not yet merged or certified LIVE on apex/www.
+- No changes to payments, booking, personal-data intake, DNS/mail, or VPS infrastructure. Keep incomplete supplier, legal, scope, image-rights and mail delivery tasks owner-dependent and pending explicit approval.
+
 # Current status — 2026-11-07
 
 Signed: Codex — ChatGPT Work. Production baseline `060b7882f25a3525e7f57a8ca750031e2be1c831` is verified on generated host, apex and www with the complete manifest; Pages and native-container checks passed. The premium FR/EN/ES guide and local lodging notebook are live. This does not activate real reservations, supplier APIs, payments or dispatch.
