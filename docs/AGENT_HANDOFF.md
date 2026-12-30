@@ -1,3 +1,7 @@
+## 2026-12-29 — Issue 23, mobile guide click follow-up
+
+Codex, PR 24. The extra click test on `01a21d7a` reached the correct guide in every language but exposed a mobile-only error when the menu tried to focus an empty fragment. Only fragment links need the focus callback. Check the final PR comment for the full test results. Cloudflare automatically published a branch preview for the first commit. The follow-up commit uses the Cloudflare-specific skip prefix to prevent another preview while leaving Actions enabled. No production release.
+
 ## 2026-12-29 — Issue 23, guide language and navigation
 
 Codex, branch `codex/cubaresort-23-locales`, based on `c7d9038b`. The existing 65 tests passed even though a single element was treated as a collection. The two local Chromium runs each failed 19 of 103 assertions. The fix updates all five guide links and the language picker together. The original Cuba link keeps its target and the guide teaser now has a distinct ID.

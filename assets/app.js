@@ -497,6 +497,8 @@ window.matchMedia("(min-width: 801px)").addEventListener("change",e=>{
 });
 $$("#mobile-menu a").forEach(link=>link.addEventListener("click",()=>{
  closeMobile();
+ // The localized guide opens a separate page and has no fragment to focus.
+ if(!link.hash)return;
  // Wait until the native fragment navigation has run, then leave focus at its heading.
  requestAnimationFrame(()=>focusMobileNavigationTarget(link));
 }));

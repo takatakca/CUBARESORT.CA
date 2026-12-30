@@ -366,6 +366,8 @@ test("mobile menu closes without stranding keyboard focus",async()=>{
  assert.ok(app.includes('if(e.matches)closeMobileAtDesktopWidth()'));
  assert.ok(app.includes('menu.contains(active)'));
  assert.ok(app.includes('(desktopPeer||$(".brand")).focus({preventScroll:true})'));
+ assert.match(app,/closeMobile\(\);\s*(?:\/\/[^\n]*\s*)?if\(!link\.hash\)return;/,
+  "links to a guide page must close the menu without focusing an empty fragment");
  assert.ok(app.includes('requestAnimationFrame(()=>focusMobileNavigationTarget(link))'));
  assert.ok(app.includes('target?.querySelector("h1,h2,h3")||target'));
  assert.ok(app.includes('focusTarget.focus({preventScroll:true})'));
