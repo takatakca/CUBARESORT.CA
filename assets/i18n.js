@@ -100,6 +100,15 @@ es:{
 }
 };
 export const langNames={fr:"Français",en:"English",es:"Español"};
+export function syncLanguageNavigation(root,lang){
+ for(const button of root.querySelectorAll("[data-lang]")){
+  button.setAttribute("aria-pressed",String(button.dataset.lang===lang));
+ }
+ // Relative URLs also work when the site is served from a subdirectory.
+ for(const link of root.querySelectorAll("[data-guide-language], [data-premium-nav]")){
+  link.href="./guides/"+lang+"/cuba.html";
+ }
+}
 export function translation(lang,key){return copy[lang]?.[key] ?? copy.fr[key] ?? key;}
 export function namedTranslation(lang,key,name){return translation(lang,key).replace("{name}",()=>String(name));}
 export function hasAllKeys(){const base=Object.keys(copy.fr);return ["en","es"].every(l=>base.every(k=>Object.hasOwn(copy[l],k))) && base.every(k=>Object.hasOwn(copy.en,k)&&Object.hasOwn(copy.es,k));}

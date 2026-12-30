@@ -52,7 +52,7 @@ export function renderPremiumInterface(nextLang){
  evidence=null;
  updateNotebook();marketFilter();
  for(const node of document.querySelectorAll('[data-premium-label]'))node.textContent=t()[node.dataset.premiumLabel];
- for(const link of document.querySelectorAll('[data-premium-nav]')){link.textContent=t().nav;link.href='./guides/'+lang+'/cuba.html';}
+ for(const link of document.querySelectorAll('[data-premium-nav]'))link.textContent=t().nav;
 }
 function dialog(){return $('#premium-dialog');}
 export function openProfile(id){

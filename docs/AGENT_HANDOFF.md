@@ -1,3 +1,9 @@
+## 2026-12-29 — Issue 23, guide language and navigation
+
+Codex, branch `codex/cubaresort-23-locales`, based on `c7d9038b`. The existing 65 tests passed even though a single element was treated as a collection. The two local Chromium runs each failed 19 of 103 assertions. The fix updates all five guide links and the language picker together. The original Cuba link keeps its target and the guide teaser now has a distinct ID.
+
+Local preflight passed 67 Node tests, the build, 878 static assertions and 103 browser assertions on each of two viewports. Recheck the exact PR revision in the signed issue note. Only the optional public diagnostic is excluded on this branch during the VPS2 freeze. No merge, deployment or live verification.
+
 ## 2026-12-06 — Safe release mismatch observability (branch only)
 
 - Source: public main `4e55e5b783846add0e85e389787d6c9e799576da`, Pages [47666432802](https://github.com/takatakca/CUBARESORT.CA/actions/runs/47666432802) passed; production-container [47666432738](https://github.com/takatakca/CUBARESORT.CA/actions/runs/47666432738) passed, but its actual LIVE apex/www check **failed**: both domains still served a different `release.json.sha`. Technical generated host returned HTTP 418. Another read-only branch check [47668180630](https://github.com/takatakca/CUBARESORT.CA/actions/runs/47668180630) independently reconfirmed mismatch on both public hosts. Existing VPS2 deployment remains blocked in [issue #19](https://github.com/takatakca/CUBARESORT.CA/issues/19).

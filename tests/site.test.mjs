@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { destinations, experiences, styles, catalogIsValid, imageUrl } from "../assets/catalog.js";
 import { hotelRegions, hotels, hotelsInRegion, searchHotels, regionLabel, hotelDirectoryIsValid } from "../assets/hotels.js";
-import { copy, hasAllKeys, namedTranslation, translation } from "../assets/i18n.js";
+import { copy, hasAllKeys, namedTranslation, translation, syncLanguageNavigation } from "../assets/i18n.js";
 import { SITE_CONFIG } from "../assets/config.js";
 import { profileCopy, resortProfiles, resortProfileFor, profileDataIsValid } from "../assets/resort-profiles.js";
 import { VERIFIED_RELEASE_FILES } from "../scripts/release-assets.mjs";
@@ -106,6 +106,40 @@ test("travel guide is a no-PII, no-fake-price UI with tenable SEO evidence and a
  }
  assert.equal(new Set(VERIFIED_RELEASE_FILES).size,VERIFIED_RELEASE_FILES.length);
  assert.equal(VERIFIED_RELEASE_FILES.length,34+ITINERARY_PATHS.length);
+});
+
+test("Cuba navigation has a single target before and after each locale render",async()=>{
+ const html=await readFile(resolve(root,"index.html"),"utf8");
+ const premium=/<div id="premium-root">[\s\S]*?<!-- END_PREMIUM --><\/div>/;
+ assert.match(html,premium);
+ for(const page of [html,...Object.keys(GUIDE_PATHS).map(lang=>html.replace(premium,()=>renderPremium(lang)))]){
+  const ids=[...page.matchAll(/\sid="([^"]+)"/g)].map(match=>match[1]);
+  assert.match(page,/href="#cuba-guide"/);
+  assert.equal(ids.filter(id=>id==="cuba-guide").length,1);
+  assert.equal(ids.length,new Set(ids).size,"duplicate homepage ID");
+ }
+});
+
+test("changing languages updates all five Cuba guide links and the active button",async()=>{
+ const html=await readFile(resolve(root,"index.html"),"utf8");
+ const buttons=[...html.matchAll(/<button [^>]*data-lang="([^"]+)"/g)].map(([,lang])=>({
+  dataset:{lang},
+  setAttribute(name,value){this[name]=value;}
+ }));
+ const links=[...html.matchAll(/<a [^>]*\b(data-guide-language|data-premium-nav)\b/g)].map(([,attr])=>({attr}));
+ assert.equal(links.length,5);
+ assert.deepEqual(buttons.map(b=>b.dataset.lang).sort(),["en","es","fr"]);
+ const rootNode={
+  querySelectorAll(selector){
+   if(selector==="[data-lang]")return buttons;
+   return links.filter(link=>selector.includes("["+link.attr+"]"));
+  }
+ };
+ for(const lang of ["en","es","fr"]){
+  syncLanguageNavigation(rootNode,lang);
+  for(const b of buttons)assert.equal(b["aria-pressed"],String(b.dataset.lang===lang));
+  for(const link of links)assert.equal(link.href,"./"+GUIDE_PATHS[lang],lang+" "+link.attr);
+ }
 });
 
 test("destination IDs, translated data and experience relations are sound",()=>{

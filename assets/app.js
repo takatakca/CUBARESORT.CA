@@ -2,7 +2,7 @@ import {renderPremiumInterface,initializePremium} from './premium.js';
 import { destinations, experiences, styles, imageUrl } from "./catalog.js";
 import { hotelRegions, hotels, searchHotels, regionLabel } from "./hotels.js";
 import { resortProfileFor, profileCopy } from "./resort-profiles.js";
-import { copy, namedTranslation, translation } from "./i18n.js";
+import { copy, namedTranslation, translation, syncLanguageNavigation } from "./i18n.js";
 
 import { SITE_CONFIG } from "./config.js";
 import { formatTravelRequest, selectedHotelContext } from "./request.js";
@@ -59,9 +59,7 @@ function setStaticTranslations(){
  });
  $$("[data-i18n-placeholder]").forEach(node=>{node.placeholder=tr(node.dataset.i18nPlaceholder);});
  $$("[data-i18n-aria-label]").forEach(node=>node.setAttribute("aria-label",tr(node.dataset.i18nAriaLabel)));
- $("[data-lang]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.lang===state.lang)));
- // Guide pages have static crawlable locale URLs, including on GitHub Pages fallback.
- $("[data-guide-language]").forEach(link=>link.href="./guides/"+state.lang+"/cuba.html");
+ syncLanguageNavigation(document,state.lang);
  updateMobileMenuState(!$("#mobile-menu").hidden);
  $("#inquiry-close").setAttribute("aria-label",state.lang==="en"?"Close":state.lang==="es"?"Cerrar":"Fermer");
  $("#legal-close").setAttribute("aria-label",state.lang==="en"?"Close":state.lang==="es"?"Cerrar":"Fermer");

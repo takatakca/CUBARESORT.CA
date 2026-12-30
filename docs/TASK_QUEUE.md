@@ -1,3 +1,8 @@
+## 2026-12-29 — Issue 23, guide navigation
+
+- Review the isolated FR/EN/ES changes and exact revision tests on `codex/cubaresort-23-locales`. Keep the PR unmerged pending explicit approval.
+- Production verification and delivery remain separate, blocked by the VPS2 freeze and owner authorization. See issue 19 for outstanding release evidence.
+
 ## 2026-12-06 — LIVE mismatch diagnostics (separate PR)
 
 - P0 current main `4e55e5b783846add0e85e389787d6c9e799576da` not proven on apex/www; existing VPS2 deployment/webhook access needed; issue #19 tracks unchanged-SHA redeployment and full SHA-256 receipt.
