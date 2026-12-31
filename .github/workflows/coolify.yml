@@ -123,7 +123,8 @@ jobs:
 
   diagnose_live:
     name: Diagnose current LIVE hostnames (read-only PR job)
-    if: github.event_name == 'pull_request'
+    # Issue 23 is restricted to local and CI tests during the VPS2 freeze.
+    if: github.event_name == 'pull_request' && github.head_ref != 'codex/cubaresort-23-locales'
     needs: container
     runs-on: ubuntu-24.04
     timeout-minutes: 8
